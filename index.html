@@ -106,15 +106,15 @@
     <div class="absolute inset-0 z-0 overflow-hidden">
       <img src="interior-bardin.jpg" alt="Interior de Café Bardín en Alicante"
         onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=85';"
-        class="w-full h-full object-cover opacity-55 animate-slow-pan" />
+        class="w-full h-full object-cover opacity-45 animate-slow-pan" />
       <video id="hero-video" autoplay loop muted playsinline preload="auto"
-        poster="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=85"
-        class="w-full h-full object-cover opacity-80">
-        <source src="./hero.mp4" />
+        class="absolute inset-0 w-full h-full object-cover z-[1]">
+        <source src="./hero.mp4" type="video/mp4" />
+        <source src="./hero.mov" type="video/quicktime" />
         <source src="./hero.mov" />
       </video>
       <!-- Degradado oscuro sutil para legibilidad editorial -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/35"></div>
+      <div class="absolute inset-0 z-[2] bg-gradient-to-t from-black/80 via-black/30 to-black/30 pointer-events-none"></div>
     </div>
 
     <!-- Contenido editorial inferior izquierdo -->
@@ -1016,7 +1016,15 @@
       const heroVid = document.getElementById('hero-video');
       if (heroVid) {
         heroVid.muted = true;
-        heroVid.play().catch(() => {});
+        heroVid.defaultMuted = true;
+        const tryPlay = () => {
+          heroVid.play().catch(() => {});
+        };
+        tryPlay();
+        heroVid.addEventListener('canplay', tryPlay, { once: true });
+        heroVid.addEventListener('loadeddata', tryPlay, { once: true });
+        document.addEventListener('pointerdown', tryPlay, { once: true });
+        document.addEventListener('scroll', tryPlay, { once: true });
       }
     });
   </script>
