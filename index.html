@@ -86,55 +86,63 @@
       <!-- Botón de acción derecha -->
       <div class="flex items-center gap-2.5 shrink-0">
         <a href="tel:+34865516659"
-          class="bg-[#8C3B2B] hover:bg-[#702D20] text-white text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase px-4 sm:px-5 py-2.5 sm:py-3 rounded-sm transition shadow-sm">
+          class="hidden sm:inline-block border border-current/40 hover:bg-white/10 text-[11px] font-semibold tracking-[0.16em] uppercase px-4 py-2.5 rounded-sm transition">
           Reservar · 865 51 66 59
         </a>
+        <button type="button" onclick="openCartDrawer()"
+          class="inline-flex items-center gap-2 bg-[#1B5E3A] hover:bg-[#14472C] text-white text-xs font-semibold tracking-[0.12em] uppercase px-4 py-2.5 rounded-full transition shadow-sm cursor-pointer">
+          <span>Pedido</span>
+          <span id="cart-badge" class="bg-white text-[#1B5E3A] font-extrabold text-[11px] w-5 h-5 rounded-full inline-flex items-center justify-center">0</span>
+        </button>
       </div>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 00 / HERO CON VÍDEO DE ENTRADA AL LOCAL EN PANTALLA COMPLETA          -->
+  <!-- HERO PRINCIPAL DE PANTALLA COMPLETA CON VÍDEO DE FONDO (ESTILO INTI)  -->
   <!-- ===================================================================== -->
-  <section id="inicio" class="relative w-full h-[94vh] min-h-[600px] max-h-[960px] flex items-end overflow-hidden bg-[#181512]">
-    <!-- Vídeo de fondo en bucle (sube tu vídeo como hero.mp4 junto al index.html) -->
-    <video id="hero-video" autoplay muted loop playsinline preload="auto"
-      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]">
-      <source src="hero.mp4" type="video/mp4" />
-      <source src="hero.mov" />
-    </video>
+  <section id="inicio" class="relative min-h-[92vh] sm:min-h-screen flex items-end pb-14 sm:pb-20 pt-28 overflow-hidden bg-[#161310] text-white">
+    <!-- Vídeo local del local (hero.mp4 o hero.mov) + respaldo fotográfico animado -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img src="interior-bardin.jpg" alt="Interior de Café Bardín en Alicante"
+        onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=85';"
+        class="w-full h-full object-cover opacity-55 animate-slow-pan" />
+      <video id="hero-video" autoplay loop muted playsinline preload="auto"
+        poster="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=85"
+        class="w-full h-full object-cover opacity-80">
+        <source src="./hero.mp4" />
+        <source src="./hero.mov" />
+      </video>
+      <!-- Degradado oscuro sutil para legibilidad editorial -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/35"></div>
+    </div>
 
-    <!-- Capa de degradado editorial para legibilidad impecable -->
-    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/45 pointer-events-none"></div>
-
-    <!-- Contenido inferior izquierdo estilo Inti -->
-    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 pb-14 sm:pb-20">
-      <div class="max-w-2xl text-white space-y-5">
-        <div class="space-y-1">
-          <span class="font-editorial text-2xl sm:text-3xl tracking-[0.22em] uppercase block">
-            CAFÉ BARDÍN
-          </span>
-          <span class="text-[11px] tracking-[0.28em] uppercase text-[#E5D3B3] block">
-            C/ San Fernando, 46 · Centro de Alicante
-          </span>
+    <!-- Contenido editorial inferior izquierdo -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
+      <div class="max-w-xl space-y-5">
+        <div class="font-editorial tracking-[0.28em] uppercase text-white/95">
+          <div class="text-2xl sm:text-3xl font-medium">CAFÉ BARDÍN</div>
+          <div class="text-[11px] sm:text-xs tracking-[0.34em] text-white/75 mt-1">
+            CAFÉ · BRUNCH · COPAS · ALICANTE
+          </div>
         </div>
 
-        <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[64px] font-normal leading-[1.06] tracking-tight">
-          Un rincón que merece <em class="italic font-normal text-[#F3E5CE]">cruzar la ciudad.</em>
+        <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[64px] font-normal leading-[1.04] tracking-tight text-white">
+          Una mesa por la que vale la pena <em class="italic font-normal text-[#F5EFE6]">cruzar la ciudad.</em>
         </h1>
 
-        <p class="text-sm sm:text-base text-stone-200 font-light leading-relaxed max-w-xl">
-          Café orgánico de especialidad, brunch artesanal, dulces caseros y coctelería de autor en el corazón de Alicante desde 2017.
+        <p class="text-sm sm:text-base text-stone-200/90 max-w-md leading-relaxed font-light">
+          Café orgánico, tostadas de autor, brunch sin prisas y cócteles preparados con cariño en el corazón de Alicante.
         </p>
 
-        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
           <a href="#carta"
-            class="bg-[#8C3B2B] hover:bg-[#702D20] text-white text-xs font-semibold tracking-[0.2em] uppercase px-6 py-3.5 rounded-sm transition">
+            class="bg-[#8C3B2B] hover:bg-[#702D20] text-white text-xs font-semibold tracking-[0.2em] uppercase px-7 py-4 rounded-sm transition shadow-sm">
             Explorar la carta
           </a>
           <a href="tel:+34865516659"
-            class="bg-black/45 hover:bg-black/70 text-white border border-white/40 text-xs font-semibold tracking-[0.2em] uppercase px-6 py-3.5 rounded-sm backdrop-blur-xs transition">
-            Llamar para reservar
+            class="border border-white/75 hover:bg-white hover:text-[#1C1917] text-white text-xs font-semibold tracking-[0.2em] uppercase px-7 py-4 rounded-sm transition">
+            Llamar · 865 51 66 59
           </a>
         </div>
       </div>
@@ -142,110 +150,111 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 01 / NUESTRA HISTORIA (CON EL RELATO REAL DE EVELYN PETRO)            -->
+  <!-- 01 / NUESTRA HISTORIA (ESTILO EDITORIAL CREMA + FOTO DEL SALÓN)      -->
   <!-- ===================================================================== -->
-  <section id="historia" class="py-20 sm:py-28 bg-[#FBF8F3] border-b border-stone-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-      <!-- Columna de texto editorial -->
-      <div class="lg:col-span-6 space-y-6">
+  <section id="historia" class="py-20 sm:py-28 bg-[#FBF8F3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <!-- Columna izquierda: Texto editorial -->
+      <div class="lg:col-span-5 space-y-5">
         <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8C3B2B] block">
           01 / Nuestra Historia
         </span>
-
-        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] text-[#1C1917]">
-          Café orgánico, servido <em class="italic font-normal text-[#8C3B2B]">con alma.</em>
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] text-[#1C1917] font-normal">
+          Alicante, servido con <em class="italic text-[#8C3B2B]">alma.</em>
         </h2>
-
-        <div class="space-y-4 text-sm sm:text-[15px] text-[#44403C] leading-relaxed font-normal">
+        <div class="space-y-4 text-sm sm:text-[15px] text-[#44403C] leading-relaxed">
           <p>
-            <strong>Café Bardín abrió sus puertas en 2017</strong>, trayendo un compromiso con la calidad y la comunidad al corazón de Alicante.
+            <strong>Café Bardín</strong> abrió sus puertas en <strong>2017</strong>, trayendo un compromiso con la calidad y la comunidad al corazón de Alicante. Siempre hemos querido crear un espacio acogedor donde vecinos y visitantes disfruten de comida y bebida excepcionales.
           </p>
           <p>
-            Siempre hemos tenido como objetivo crear un espacio acogedor donde los locales y visitantes puedan disfrutar de comida y bebida excepcionales.
+            Servimos únicamente el mejor <strong>café orgánico</strong> junto con una carta variada de dulces artesanales, tostadas especiales, brunch, batidos frescos y cócteles elaborados con mimo. Como negocio familiar y dirigido por mujeres, cuidamos cada detalle para que te sientas en casa.
           </p>
-          <p>
-            Nos enorgullecemos de servir solo el mejor café orgánico, junto con un menú diverso que incluye dulces artesanales, batidos frescos y cócteles cuidadosamente elaborados. Cada oferta refleja nuestra dedicación a la calidad y el sabor.
-          </p>
-          <p>
-            Como negocio familiar y dirigido por mujeres, nos esforzamos por crear un ambiente acogedor para todos. Esperamos verte pronto.
+          <p class="font-editorial italic text-xl text-[#1C1917] pt-1">
+            Con amor, Evelyn Petro · Esperamos verte pronto.
           </p>
         </div>
-
-        <!-- Firma de Evelyn Petro -->
-        <div class="pt-3 flex items-center gap-4 border-t border-stone-200">
-          <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#C69C6D] bg-[#F4EFE6] shrink-0 flex items-center justify-center">
-            <img src="evelyn.jpg" alt="Evelyn Petro - Café Bardín"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              class="w-full h-full object-cover" />
-            <span style="display:none;" class="font-editorial text-xl font-bold text-[#8C3B2B]">EP</span>
-          </div>
-          <div>
-            <p class="font-editorial italic text-2xl text-[#1C1917] leading-none">
-              Con amor, Evelyn Petro
-            </p>
-            <span class="text-xs text-[#78716C] mt-1 block">Fundadora · Café Bardín Alicante</span>
-          </div>
+        <div class="pt-2">
+          <a href="#visitanos"
+            class="inline-block border-b border-[#1C1917] pb-1 text-xs font-semibold tracking-[0.2em] uppercase text-[#1C1917] hover:text-[#8C3B2B] hover:border-[#8C3B2B] transition">
+            Conoce nuestro espacio →
+          </a>
         </div>
       </div>
 
-      <!-- Columna visual derecha (Foto del interior / vitrina de Café Bardín) -->
-      <div class="lg:col-span-6">
-        <div class="relative rounded-sm overflow-hidden shadow-xl bg-[#EAE3D5] aspect-[4/3]">
-          <img src="interior-bardin.jpg" alt="Interior acogedor de Café Bardín en Alicante"
-            onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80';"
+      <!-- Columna derecha: Fotografía principal del salón + detalle de Evelyn -->
+      <div class="lg:col-span-7">
+        <div class="relative rounded-sm overflow-hidden shadow-md bg-[#EAE3D5] aspect-[16/11]">
+          <img src="interior-bardin.jpg" alt="Salón y barra de Café Bardín en C/ San Fernando 46, Alicante"
+            onerror="this.src='https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1400&q=80';"
             class="w-full h-full object-cover" />
-          <div class="absolute bottom-4 left-4 bg-[#FBF8F3]/95 backdrop-blur-xs px-4 py-2.5 rounded-sm border border-stone-200">
-            <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8C3B2B] block">Desde 2017</span>
-            <span class="font-editorial text-base text-[#1C1917]">C/ San Fernando, 46 · Alicante</span>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#57534E]">
+          <div class="flex items-center gap-2.5">
+            <img src="evelyn.jpg" alt="Evelyn Petro en Café Bardín"
+              onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80';"
+              class="w-8 h-8 rounded-full object-cover border border-stone-300" />
+            <span><strong>Evelyn Petro</strong> · Fundadora · C/ San Fernando, 46</span>
           </div>
+          <span>Desde 2017 · Negocio familiar en Alicante</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- BANDA PANORÁMICA INTERMEDIA (ESTILO INTI "FROM OUR KITCHEN")          -->
+  <!-- BANDA PANORÁMICA INTERMEDIA (ESTILO INTI)                              -->
   <!-- ===================================================================== -->
-  <section class="relative w-full h-[380px] sm:h-[460px] flex items-end overflow-hidden bg-[#1C1917]">
-    <img src="salon-panoramico.jpg" alt="Salón de Café Bardín"
-      onerror="this.src='https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1600&q=80';"
-      class="absolute inset-0 w-full h-full object-cover opacity-70" />
-    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-
-    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 pb-12 sm:pb-16 text-white">
-      <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E5D3B3] block mb-2">
-        Hecho para compartir
-      </span>
-      <h3 class="font-editorial text-3xl sm:text-5xl font-normal leading-tight max-w-xl">
-        De nuestra barra y cocina directamente a tu mesa.
-      </h3>
+  <section class="relative h-[340px] sm:h-[420px] flex items-center overflow-hidden bg-[#1C1917] text-white">
+    <img src="salon-panoramico.jpg" alt="Ambiente acogedor de Café Bardín"
+      onerror="this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80';"
+      class="absolute inset-0 w-full h-full object-cover opacity-55" />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent"></div>
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
+      <div class="max-w-lg space-y-2">
+        <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E5D3B3] block">
+          Hecho para compartir
+        </span>
+        <p class="font-editorial text-3xl sm:text-5xl leading-tight font-normal">
+          De nuestra barra y cocina directamente a tu mesa.
+        </p>
+      </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 02 / LA CARTA COMPLETA DE CAFÉ BARDÍN (CON PESTAÑAS Y BUSCADOR)       -->
+  <!-- 02 / LA CARTA Y PEDIDOS (FORMATO PÍLDORAS + LISTADO + AÑADIR +)       -->
   <!-- ===================================================================== -->
   <section id="carta" class="py-20 sm:py-28 bg-[#FBF8F3]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
-      <!-- Encabezado editorial de La Carta -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div class="space-y-3 max-w-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
+      <!-- Encabezado editorial + botón rápido de pedido -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
           <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8C3B2B] block">
-            02 / La Carta
+            02 / La Carta &amp; Encargos
           </span>
-          <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] text-[#1C1917]">
-            Empieza con <em class="italic font-normal text-[#8C3B2B]">algo especial.</em>
+          <h2 class="font-editorial text-4xl sm:text-5xl leading-[1.06] text-[#1C1917]">
+            Carta y pedidos
           </h2>
-          <p class="text-sm text-[#57534E] leading-relaxed">
-            Café orgánico de especialidad, tostadas de autor, huevos benedictinos, brunch completos, bowls saludables y nuestra carta de cócteles y destilados.
+          <p class="text-xs sm:text-sm text-[#57534E] leading-relaxed">
+            Selecciona tus cafés orgánicos, tostadas especiales, brunch o cócteles y realiza tu pedido para recoger en <strong>C/ San Fernando, 46</strong>.
           </p>
         </div>
 
-        <!-- Buscador limpio -->
-        <div class="relative w-full md:w-72 shrink-0">
+        <button type="button" onclick="openCartDrawer()"
+          class="inline-flex items-center gap-2 bg-[#1B5E3A] hover:bg-[#14472C] text-white text-xs font-semibold tracking-[0.14em] uppercase px-5 py-3 rounded-full transition self-start md:self-auto cursor-pointer">
+          <span>Ver mi pedido</span>
+          <span id="cart-badge-section" class="bg-white text-[#1B5E3A] font-extrabold text-[11px] px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+
+      <!-- Barra de píldoras de categorías + buscador (estilo limpio en una fila) -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-stone-200">
+        <div id="menu-category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <div class="relative w-full lg:w-72 shrink-0">
           <input id="menu-search" type="text" oninput="handleMenuSearch(this.value)"
-            placeholder="Buscar café, tostada, brunch, mojito..."
-            class="w-full bg-white border border-stone-300 rounded-sm px-4 py-2.5 text-xs text-[#1C1917] placeholder:text-stone-400 focus:outline-none focus:border-[#8C3B2B]" />
+            placeholder="Buscar: matcha, croissant, tostada..."
+            class="w-full bg-white border border-stone-300 rounded-full px-4 py-2 text-xs text-[#1C1917] placeholder:text-stone-400 focus:outline-none focus:border-[#1C1917]" />
           <button id="clear-menu-search" type="button" onclick="clearMenuSearch()"
             class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-stone-400 hover:text-stone-800 cursor-pointer">
             ✕
@@ -253,21 +262,16 @@
         </div>
       </div>
 
-      <!-- Barra de categorías estilo Inti (mayúsculas espaciadas + línea inferior activa) -->
-      <div class="border-b border-stone-200">
-        <div id="menu-category-tabs" class="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar pb-3"></div>
-      </div>
-
-      <!-- Grid de productos de la categoría activa -->
-      <div id="menu-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+      <!-- Contenedor dinámico de secciones y filas de productos con botón Añadir + -->
+      <div id="menu-items-grid" class="space-y-12"></div>
 
       <!-- Estado vacío si no hay coincidencias -->
-      <div id="menu-empty-state" class="hidden text-center py-14 bg-[#F4EFE6] rounded-sm border border-stone-200 space-y-3">
+      <div id="menu-empty-state" class="hidden text-center py-14 bg-[#F4EFE6] rounded-xl border border-stone-200 space-y-3">
         <p class="font-editorial text-2xl text-[#1C1917]">No hemos encontrado ese plato o bebida</p>
         <p class="text-xs text-[#57534E]">Prueba con otra palabra o vuelve a ver toda la carta.</p>
-        <button type="button" onclick="clearMenuSearch(); selectMenuCategory('Destacados');"
-          class="px-5 py-2.5 bg-[#8C3B2B] text-white text-xs tracking-[0.18em] uppercase font-semibold rounded-sm cursor-pointer">
-          Ver destacados
+        <button type="button" onclick="clearMenuSearch(); selectMenuCategory('Todo');"
+          class="px-5 py-2.5 bg-[#1C1917] text-white text-xs tracking-[0.16em] uppercase font-semibold rounded-full cursor-pointer">
+          Ver toda la carta
         </button>
       </div>
 
@@ -275,7 +279,7 @@
       <div class="pt-6 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#57534E]">
         <p>Precios en euros (€) con IVA incluido · Disponemos de leches vegetales y opciones sin gluten bajo petición.</p>
         <a href="tel:+34865516659"
-          class="inline-flex items-center justify-center bg-[#8C3B2B] hover:bg-[#702D20] text-white font-semibold tracking-[0.18em] uppercase px-5 py-3 rounded-sm transition shrink-0">
+          class="inline-flex items-center justify-center bg-[#8C3B2B] hover:bg-[#702D20] text-white font-semibold tracking-[0.16em] uppercase px-5 py-3 rounded-sm transition shrink-0">
           Reservar mesa · 865 51 66 59
         </a>
       </div>
@@ -436,165 +440,179 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- DATOS COMPLETOS DE LA CARTA REAL DE CAFÉ BARDÍN & LÓGICA INTERACTIVA   -->
+  <!-- DRAWER LATERAL DE PEDIDO (CARRITO + FORMULARIO DE RECOGIDA)           -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[1px]">
+    <div class="w-full max-w-md bg-[#FBF8F3] h-full shadow-2xl flex flex-col border-l border-stone-200">
+      <div class="px-6 py-4 bg-white border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#8C3B2B] block">Recogida en local</span>
+          <h3 class="font-editorial text-2xl text-[#1C1917]">Tu Pedido · Café Bardín</h3>
+        </div>
+        <button type="button" onclick="closeCartDrawer()"
+          class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-[#1C1917] font-bold text-sm flex items-center justify-center transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+      <div id="cart-drawer-body" class="p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante -->
+  <div id="toast-notification"
+    class="opacity-0 pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#1C1917] text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg transition-opacity duration-200">
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DATOS COMPLETOS DE LA CARTA REAL DE CAFÉ BARDÍN & LÓGICA DE PEDIDOS   -->
   <!-- ===================================================================== -->
   <script>
+    const BARDIN_PHONE = '34865516659';
+
     const MENU_CATEGORIES = [
-      'Destacados',
-      'Café & Matcha',
-      'Tostadas & Bagels',
-      'Huevos & Brunch',
-      'Sandwich & Bocadillos',
+      'Todo',
+      'Café',
+      'Té & Matcha',
+      'Tostadas especiales',
+      'Bagels',
+      'Sándwiches',
+      'Huevos',
+      'Bocadillos',
       'Ensaladas & Yogures',
-      'Bakery & Dulces',
+      'Bakery',
+      'Brunch',
       'Zumos & Smoothies',
       'Cócteles & Copas'
     ];
 
     const MENU_ITEMS = [
-      // DESTACADOS (Selección estrella con fotos editoriales)
-      {
-        id: 'dest-brunch-1',
-        name: 'Brunch N° 1',
-        category: 'Destacados',
-        price: '19,00 €',
-        tag: 'Favorito de la casa',
-        description: 'Zumo de naranja recién exprimido, café o té, croissant recién hecho, yogur del día y plato principal a elegir (Huevos Bardín, Tostada Mediterránea o Budapest).',
-        image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'dest-tostada-bardin',
-        name: 'Tostada Bardín',
-        category: 'Destacados',
-        price: '9,00 €',
-        tag: 'Especialidad',
-        description: 'Pan artesanal con burrata cremosa, jamón york, rúcula fresca, tomate, aguacate y aceite de albahaca.',
-        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'dest-benedictinos',
-        name: 'Huevos Benedictinos',
-        category: 'Destacados',
-        price: '9,00 €',
-        tag: 'Clásico Brunch',
-        description: 'Huevos escalfados al punto con bacon crujiente, aguacate laminado y nuestra salsa holandesa casera.',
-        image: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'dest-pistacho-latte',
-        name: 'Pistacho Latte & Matcha Frío',
-        category: 'Destacados',
-        price: '5,30 €',
-        tag: 'Café Orgánico',
-        description: 'Espresso orgánico de especialidad con crema artesanal de pistacho y leche vaporizada (también disponible Iced Matcha Latte de fresa o coco).',
-        image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'dest-shakshuka',
-        name: 'Shakshuka',
-        category: 'Destacados',
-        price: '11,90 €',
-        tag: 'Para compartir',
-        description: 'Huevos escalfados suavemente en sartén sobre salsa rica y especiada de tomate y pimientos asados.',
-        image: 'https://images.unsplash.com/photo-1590412227229-91459551288e?auto=format&fit=crop&w=900&q=80'
-      },
-      {
-        id: 'dest-espresso-martini',
-        name: 'Espresso Martini Clásico / Avellana',
-        category: 'Destacados',
-        price: '7,00 €',
-        tag: 'Cóctel de Autor',
-        description: 'Nuestro café orgánico recién extraído agitado en frío con vodka premium y licor de café (elige versión Clásica, Avellana, Chocolate o Baileys).',
-        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
-      },
+      // CAFÉ
+      { id: 'caf-1', name: 'ESPRESSO / CORTADO', category: 'Café', price: 1.80, description: 'Café 100% orgánico de tueste natural.' },
+      { id: 'caf-2', name: 'DOBLE ESPRESSO', category: 'Café', price: 2.30, description: 'Doble carga aromática de nuestro café orgánico.' },
+      { id: 'caf-3', name: 'AMERICANO', category: 'Café', price: 2.00, description: 'Espresso largo equilibrado y limpio.' },
+      { id: 'caf-4', name: 'CAPUCHINO', category: 'Café', price: 3.00, description: 'Espresso orgánico con espuma sedosa de leche.' },
+      { id: 'caf-5', name: 'CON LECHE', category: 'Café', price: 2.20, description: 'Con leche fresca o bebida vegetal.' },
+      { id: 'caf-6', name: 'FLAT WHITE', category: 'Café', price: 3.00, description: 'Doble ristretto con crema fina de leche.' },
+      { id: 'caf-7', name: 'CAFÉ BOMBÓN', category: 'Café', price: 2.60, description: 'Espresso orgánico sobre leche condensada.' },
+      { id: 'caf-8', name: 'MOCA', category: 'Café', price: 3.50, description: 'Espresso con cacao puro y leche cremada.' },
+      { id: 'caf-9', name: 'LATTE', category: 'Café', price: 3.00, description: 'Café suave y cremoso.' },
+      { id: 'caf-10', name: 'ICE LATTE', category: 'Café', price: 3.50, description: 'Servido frío con hielo.' },
+      { id: 'caf-11', name: 'PISTACHO LATTE', category: 'Café', price: 5.30, description: 'Especialidad de la casa con crema artesanal de pistacho.' },
+      { id: 'caf-12', name: 'ICE SPANISH LATTE', category: 'Café', price: 4.00, description: 'Café frío cremoso con toque dulce.' },
+      { id: 'caf-13', name: 'ICE TONIC ESPRESSO', category: 'Café', price: 4.50, description: 'Espresso orgánico sobre tónica fría y hielo.' },
+      { id: 'caf-14', name: 'V60', category: 'Café', price: 4.50, description: 'Café de filtro artesanal preparado al momento.' },
+      { id: 'caf-15', name: 'COLD BREW', category: 'Café', price: 4.50, description: 'Infusión en frío durante 18 horas.' },
+      { id: 'caf-16', name: 'CHEMEX', category: 'Café', price: 6.00, description: 'Extracción limpia y floral en jarra Chemex.' },
 
-      // CAFÉ & MATCHA
-      { id: 'caf-1', name: 'Espresso / Cortado', category: 'Café & Matcha', price: '1,80 €', description: 'Café 100% orgánico de tueste natural.' },
-      { id: 'caf-2', name: 'Doble Espresso', category: 'Café & Matcha', price: '2,30 €', description: 'Doble carga aromática de nuestro café orgánico.' },
-      { id: 'caf-3', name: 'Americano', category: 'Café & Matcha', price: '2,00 €', description: 'Espresso largo equilibrado y limpio.' },
-      { id: 'caf-4', name: 'Café con Leche', category: 'Café & Matcha', price: '2,20 €', description: 'Con leche fresca o bebida vegetal.' },
-      { id: 'caf-5', name: 'Café Bombón', category: 'Café & Matcha', price: '2,60 €', description: 'Espresso orgánico sobre leche condensada.' },
-      { id: 'caf-6', name: 'Capuchino / Flat White / Latte', category: 'Café & Matcha', price: '3,00 €', description: 'Textura sedosa de leche cremada sobre espresso.' },
-      { id: 'caf-7', name: 'Moca / Ice Latte', category: 'Café & Matcha', price: '3,50 €', description: 'Con cacao puro o servido frío con hielo.' },
-      { id: 'caf-8', name: 'Ice Spanish Latte', category: 'Café & Matcha', price: '4,00 €', description: 'Café frío cremoso con toque dulce.' },
-      { id: 'caf-9', name: 'Ice Tonic Espresso / V60 / Cold Brew', category: 'Café & Matcha', price: '4,50 €', description: 'Métodos de filtrado artesanal y café frío refrescante.' },
-      { id: 'caf-10', name: 'Pistacho Latte', category: 'Café & Matcha', price: '5,30 €', description: 'Especialidad de la casa con crema pura de pistacho.' },
-      { id: 'caf-11', name: 'Chemex (para compartir)', category: 'Café & Matcha', price: '6,00 €', description: 'Extracción limpia y floral servida en jarra Chemex.' },
-      { id: 'caf-12', name: 'Matcha Latte / Frío', category: 'Café & Matcha', price: '4,00 € / 4,30 €', description: 'Té verde matcha ceremonial batido con leche.' },
-      { id: 'caf-13', name: 'Matcha Latte de Coco / Frambuesa / Vainilla', category: 'Café & Matcha', price: '4,50 €', description: 'Caliente o frío con sabores naturales.' },
-      { id: 'caf-14', name: 'Matcha con Agua de Coco / con Naranja', category: 'Café & Matcha', price: '5,50 €', description: 'Combinación fría revitalizante.' },
-      { id: 'caf-15', name: 'Chai Latte / Golden Chai / Hojicha Latte', category: 'Café & Matcha', price: '4,00 € / 4,50 €', description: 'Infusiones especiadas con leche cremada (Golden Milk 5,50 €).' },
-      { id: 'caf-16', name: 'Tés e Infusiones (Chai, English Breakfast, Flor del Desierto, Rooibos)', category: 'Café & Matcha', price: '3,00 €', description: 'Selección de tés en hoja y rooibos con caramelo belga.' },
+      // TÉ & MATCHA
+      { id: 'mat-1', name: 'MATCHA LATTE', category: 'Té & Matcha', price: 4.00, description: 'Té verde matcha ceremonial batido con leche (frío 4,30 €).' },
+      { id: 'mat-2', name: 'MATCHA LATTE FRÍO', category: 'Té & Matcha', price: 4.30, description: 'Matcha ceremonial frío con hielo.' },
+      { id: 'mat-3', name: 'MATCHA LATTE DE COCO', category: 'Té & Matcha', price: 4.50, description: 'Con bebida de coco, caliente o frío.' },
+      { id: 'mat-4', name: 'MATCHA LATTE DE FRAMBUESA', category: 'Té & Matcha', price: 4.50, description: 'Con toque natural de frambuesa, caliente o frío.' },
+      { id: 'mat-5', name: 'MATCHA LATTE DE VAINILLA', category: 'Té & Matcha', price: 4.50, description: 'Con vainilla natural, caliente o frío.' },
+      { id: 'mat-6', name: 'MATCHA CON AGUA DE COCO', category: 'Té & Matcha', price: 5.50, description: 'Bebida fría hidratante y antioxidante.' },
+      { id: 'mat-7', name: 'MATCHA CON NARANJA', category: 'Té & Matcha', price: 5.50, description: 'Zumo de naranja natural con shot de matcha.' },
+      { id: 'mat-8', name: 'CHAI LATTE', category: 'Té & Matcha', price: 4.00, description: 'Té negro especiado con leche vaporizada.' },
+      { id: 'mat-9', name: 'GOLDEN MILK', category: 'Té & Matcha', price: 5.50, description: 'Cúrcuma, jengibre, canela y leche cremada.' },
+      { id: 'mat-10', name: 'GOLDEN CHAI', category: 'Té & Matcha', price: 4.50, description: 'Fusión de té chai y cúrcuma.' },
+      { id: 'mat-11', name: 'CHAI LATTE DE VAINILLA', category: 'Té & Matcha', price: 4.50, description: 'Especiado con aroma de vainilla.' },
+      { id: 'mat-12', name: 'HOJICHA LATTE', category: 'Té & Matcha', price: 4.50, description: 'Té verde japonés tostado con notas de cacao y nuez.' },
+      { id: 'mat-13', name: 'TÉ CHAI / ENGLISH BREAKFAST / FLOR DEL DESIERTO / ROOIBOS', category: 'Té & Matcha', price: 3.00, description: 'Selección de tés e infusiones en hoja.' },
 
-      // TOSTADAS & BAGELS
-      { id: 'tos-1', name: 'Tostada Madrid', category: 'Tostadas & Bagels', price: '9,00 €', description: '2 huevos a la plancha, aguacate, tomate triturado, brotes tiernos y semillas.' },
-      { id: 'tos-2', name: 'Tostada Mallorca', category: 'Tostadas & Bagels', price: '8,00 €', description: 'Pan rústico con sobrasada artesana y queso Mahón.' },
-      { id: 'tos-3', name: 'Tostada Navarra', category: 'Tostadas & Bagels', price: '8,50 €', description: 'Huevos rotos, setas gula y aceite de oliva virgen extra.' },
-      { id: 'tos-4', name: 'Tostada Bardín', category: 'Tostadas & Bagels', price: '9,00 €', description: 'Burrata, jamón york, rúcula, tomate, aguacate y aceite de albahaca.' },
-      { id: 'tos-5', name: 'Tostada Mediterránea', category: 'Tostadas & Bagels', price: '9,00 €', description: 'Jamón serrano, queso manchego, aguacate y tomate triturado.' },
-      { id: 'tos-6', name: 'Tostada Francia', category: 'Tostadas & Bagels', price: '9,00 €', description: 'Tortilla francesa con queso gratinado, tomate y crema de trufa.' },
-      { id: 'tos-7', name: 'Tostada Budapest', category: 'Tostadas & Bagels', price: '8,50 €', description: 'Higos, mermelada de arándanos, semillas y queso crema.' },
-      { id: 'tos-8', name: 'Tostada Noruega', category: 'Tostadas & Bagels', price: '9,50 €', description: 'Salmón, huevo duro, guacamole, tomate, brotes tiernos y crujiente de salmón.' },
-      { id: 'bag-1', name: 'Bagel Salmón', category: 'Tostadas & Bagels', price: '8,50 €', description: 'Salmón ahumado, queso crema, tomate y aguacate.' },
-      { id: 'bag-2', name: 'Bagel Jamón', category: 'Tostadas & Bagels', price: '6,50 €', description: 'Jamón serrano, guacamole y tomate.' },
-      { id: 'bag-3', name: 'Bagel Bacon', category: 'Tostadas & Bagels', price: '6,50 €', description: 'Bacon crujiente, huevo a la plancha y queso cheddar.' },
+      // TOSTADAS ESPECIALES
+      { id: 'tos-1', name: 'TOSTADA MADRID', category: 'Tostadas especiales', price: 9.00, description: '2 huevos a la plancha, aguacate, tomate triturado, brotes tiernos y semillas.' },
+      { id: 'tos-2', name: 'TOSTADA MALLORCA', category: 'Tostadas especiales', price: 8.00, description: 'Pan rústico, sobrasada y queso Mahón.' },
+      { id: 'tos-3', name: 'TOSTADA NAVARRA', category: 'Tostadas especiales', price: 8.50, description: 'Huevos rotos, setas gula y AOVE.' },
+      { id: 'tos-4', name: 'TOSTADA BARDÍN', category: 'Tostadas especiales', price: 9.00, description: 'Burrata, jamón york, rúcula, tomate, aguacate y aceite de albahaca.' },
+      { id: 'tos-5', name: 'TOSTADA MEDITERRÁNEA', category: 'Tostadas especiales', price: 9.00, description: 'Jamón serrano, queso manchego, aguacate y tomate triturado.' },
+      { id: 'tos-6', name: 'TOSTADA FRANCIA', category: 'Tostadas especiales', price: 9.00, description: 'Tortilla francesa con queso gratinado, tomate y crema de trufa.' },
+      { id: 'tos-7', name: 'TOSTADA BUDAPEST', category: 'Tostadas especiales', price: 8.50, description: 'Higos, mermelada de arándanos, semillas y queso crema.' },
+      { id: 'tos-8', name: 'TOSTADA NORUEGA', category: 'Tostadas especiales', price: 9.50, description: 'Salmón, huevo duro, guacamole, tomate, brotes tiernos y crujiente de salmón.' },
 
-      // HUEVOS & BRUNCH
-      { id: 'bru-1', name: 'Brunch N° 1', category: 'Huevos & Brunch', price: '19,00 €', tag: 'Completo', description: 'Zumo de naranja + Café/Té + Croissant recién hecho + Yogur del día + A elegir: Huevos Bardín, Tostada Mediterránea o Tostada Budapest.' },
-      { id: 'bru-2', name: 'Brunch N° 2', category: 'Huevos & Brunch', price: '19,00 €', tag: 'Completo', description: 'Zumo según variedades + Café a escoger + Pieza dulce + A elegir: Bagel Bacon o Tostada Madrid.' },
-      { id: 'bru-3', name: 'Brunch N° 3 (Para 2 personas)', category: 'Huevos & Brunch', price: '34,00 €', tag: 'Para compartir', description: '2 zumos de naranja + 2 cafés/tés + 2 yogures del día + Surtido de mini bollería + Variedad de panes + Huevos a la sartén con salmón ahumado, jamón serrano, manchego, aguacate y tomate rallado.' },
-      { id: 'hue-1', name: 'Huevos Bardín', category: 'Huevos & Brunch', price: '8,00 €', description: 'Huevos revueltos con bacon, champiñones de temporada y lascas de parmesano.' },
-      { id: 'hue-2', name: 'Huevos Chorizo', category: 'Huevos & Brunch', price: '7,50 €', description: 'Huevos revueltos con chorizo y tomate cherry.' },
-      { id: 'hue-3', name: 'Huevos Jamón y Trufa', category: 'Huevos & Brunch', price: '8,00 €', description: 'Huevos revueltos con jamón serrano, espinacas, queso crema y aceite de trufa.' },
-      { id: 'hue-4', name: 'Huevos Benedictinos', category: 'Huevos & Brunch', price: '9,00 €', description: 'Huevos escalfados con bacon, aguacate y salsa holandesa.' },
-      { id: 'hue-5', name: 'Burgos Eggs', category: 'Huevos & Brunch', price: '9,00 €', description: 'Huevos rotos con morcilla de Burgos.' },
-      { id: 'hue-6', name: 'Shakshuka', category: 'Huevos & Brunch', price: '11,90 €', description: 'Huevos escalfados suavemente en salsa de tomate y pimiento especiada.' },
+      // BAGELS
+      { id: 'bag-1', name: 'BAGEL SALMÓN', category: 'Bagels', price: 8.50, description: 'Salmón ahumado, queso crema, tomate y aguacate.' },
+      { id: 'bag-2', name: 'BAGEL JAMÓN', category: 'Bagels', price: 6.50, description: 'Jamón serrano, guacamole y tomate.' },
+      { id: 'bag-3', name: 'BAGEL BACON', category: 'Bagels', price: 6.50, description: 'Bacon, huevo a la plancha y queso cheddar.' },
 
-      // SANDWICH & BOCADILLOS
-      { id: 'san-1', name: 'Sandwich Katz', category: 'Sandwich & Bocadillos', price: '9,50 €', description: 'Pan scrocchiarella, pastrami, pepinillo, queso fundido con salsa de miel y mostaza.' },
-      { id: 'san-2', name: 'Sandwich Aragonés', category: 'Sandwich & Bocadillos', price: '9,00 €', description: 'Pan rústico, pato desmigado, parmesano, rúcula, vinagre balsámico con miel y mostaza.' },
-      { id: 'san-3', name: 'Sandwich Toscana', category: 'Sandwich & Bocadillos', price: '9,00 €', description: 'Pan scrocchiarella, jamón york, burrata, rúcula, tomate y pesto casero.' },
-      { id: 'san-4', name: 'Sandwich Leonesa', category: 'Sandwich & Bocadillos', price: '8,00 €', description: 'Pan scrocchiarella, tomate, chorizo de León, ricotta y lascas de parmesano.' },
-      { id: 'san-5', name: 'Sandwich México', category: 'Sandwich & Bocadillos', price: '8,50 €', description: 'Queso picante, jalapeño, bacon, acompañado de patatas fritas picantes.' },
-      { id: 'boc-1', name: 'Bocadillo Sevilla', category: 'Sandwich & Bocadillos', price: '8,00 €', description: 'Tortilla de patatas, lechuga, mayonesa y tomate.' },
-      { id: 'boc-2', name: 'Bocadillo Castellana', category: 'Sandwich & Bocadillos', price: '8,00 €', description: 'Jamón serrano, tomate, lechuga y queso manchego.' },
-      { id: 'boc-3', name: 'Bocadillo Nórdico', category: 'Sandwich & Bocadillos', price: '9,00 €', description: 'Salmón ahumado, huevo cocido, aguacate y queso crema.' },
-      { id: 'boc-4', name: 'Bocadillo Leonés', category: 'Sandwich & Bocadillos', price: '9,00 €', description: 'Rúcula, tomate, pepinillos y embutido a elegir (chorizo, caña de lomo, salchichón o jamón).' },
+      // SÁNDWICHES
+      { id: 'san-1', name: 'SANDWICH KATZ', category: 'Sándwiches', price: 9.50, description: 'Pan scrocchiarella, pastrami, pepinillo, queso fundido con salsa de miel y mostaza.' },
+      { id: 'san-2', name: 'SANDWICH ARAGONÉS', category: 'Sándwiches', price: 9.00, description: 'Pan rústico, pato desmigado, parmesano, rúcula, vinagre balsámico con salsa de miel y mostaza.' },
+      { id: 'san-3', name: 'SANDWICH TOSCANA', category: 'Sándwiches', price: 9.00, description: 'Pan scrocchiarella, jamón york, burrata, rúcula, tomate y pesto casero.' },
+      { id: 'san-4', name: 'SANDWICH LEONESA', category: 'Sándwiches', price: 8.00, description: 'Pan scrocchiarella, tomate, chorizo de León, ricotta y lascas de parmesano.' },
+      { id: 'san-5', name: 'SANDWICH MÉXICO', category: 'Sándwiches', price: 8.50, description: 'Queso picante, jalapeño, bacon, con patatas fritas picantes.' },
+
+      // HUEVOS
+      { id: 'hue-1', name: 'HUEVOS BARDÍN', category: 'Huevos', price: 8.00, description: 'Huevos revueltos con bacon, champiñones de temporada y lascas de parmesano.' },
+      { id: 'hue-2', name: 'HUEVOS CHORIZO', category: 'Huevos', price: 7.50, description: 'Huevos revueltos con chorizo y tomate cherry.' },
+      { id: 'hue-3', name: 'HUEVOS JAMÓN', category: 'Huevos', price: 8.00, description: 'Huevos revueltos con jamón serrano, espinacas, queso crema y aceite de trufa.' },
+      { id: 'hue-4', name: 'HUEVOS BENEDICTINOS', category: 'Huevos', price: 9.00, description: 'Huevos escalfados con bacon, aguacate y salsa holandesa.' },
+      { id: 'hue-5', name: 'SHAKSHUKA', category: 'Huevos', price: 11.90, description: 'Huevos escalfados suavemente en salsa de tomate y pimiento, rica y especiada.' },
+      { id: 'hue-6', name: 'BURGOS EGGS', category: 'Huevos', price: 9.00, description: 'Huevos rotos con morcilla de Burgos.' },
+
+      // BOCADILLOS
+      { id: 'boc-1', name: 'BOCADILLO SEVILLA', category: 'Bocadillos', price: 8.00, description: 'Tortilla de patatas, lechuga, mayonesa y tomate.' },
+      { id: 'boc-2', name: 'BOCADILLO CASTELLANA', category: 'Bocadillos', price: 8.00, description: 'Jamón serrano, tomate, lechuga y queso manchego.' },
+      { id: 'boc-3', name: 'BOCADILLO NÓRDICO', category: 'Bocadillos', price: 9.00, description: 'Salmón ahumado, huevo cocido, aguacate y queso crema.' },
+      { id: 'boc-4', name: 'BOCADILLO LEONÉS', category: 'Bocadillos', price: 9.00, description: 'Rúcula, tomate, pepinillos y embutido (chorizo, caña de lomo, salchichón o jamón).' },
 
       // ENSALADAS & YOGURES
-      { id: 'ens-1', name: 'Ensalada de Burrata', category: 'Ensaladas & Yogures', price: '10,90 €', description: 'Mezcla de lechugas, salmón ahumado, burrata, tomates, frutos secos, fruta fresca del día y pesto casero.' },
-      { id: 'ens-2', name: 'Ensalada de Atún', category: 'Ensaladas & Yogures', price: '9,50 €', description: 'Mezcla de lechugas, atún, huevo duro, tomate, queso feta, alcaparras, frutos secos, aguacate, albahaca y vinagre balsámico.' },
-      { id: 'ens-3', name: 'Ensalada Mediterránea', category: 'Ensaladas & Yogures', price: '9,00 €', description: 'Mezcla de lechugas, huevo duro, anchoas, tomate cherry, aceitunas, cebolla morada, alcaparras, picatostes y vinagreta de la casa.' },
-      { id: 'ens-4', name: 'Carpaccio de Remolacha', category: 'Ensaladas & Yogures', price: '12,00 €', description: 'Con tomate, pera, stracciatella de burrata y nueces.' },
-      { id: 'ens-5', name: 'Ensalada Bardín del Día (Hazlo Menú por 12 €)', category: 'Ensaladas & Yogures', price: '8,50 €', description: 'Pregunta por nuestra ensalada del día. Opción Menú (Ensalada + Bebida + Café o Postre) por 12 €.' },
-      { id: 'yog-1', name: 'Yogur Frutas / Plátano y Cacahuete', category: 'Ensaladas & Yogures', price: '7,50 €', description: 'Yogur natural con granola, fruta de temporada y chía o plátano y crema de cacahuete.' },
-      { id: 'yog-2', name: 'Yogur Coco y Miel', category: 'Ensaladas & Yogures', price: '7,00 €', description: 'Yogur natural con coco deshidratado, miel y almendra.' },
+      { id: 'ens-1', name: 'ENSALADA DE BURRATA', category: 'Ensaladas & Yogures', price: 10.90, description: 'Mezcla de lechugas, salmón ahumado, burrata, tomates, frutos secos, fruta fresca del día, pesto casero.' },
+      { id: 'ens-2', name: 'ENSALADA ATÚN', category: 'Ensaladas & Yogures', price: 9.50, description: 'Mezcla de lechugas, atún, huevo duro, tomate, queso feta, alcaparras, frutos secos, aguacate, albahaca, semillas y vinagre balsámico.' },
+      { id: 'ens-3', name: 'ENSALADA MEDITERRÁNEA', category: 'Ensaladas & Yogures', price: 9.00, description: 'Mezcla de lechugas, huevo duro, anchoas, tomate cherry, aceitunas, cebolla morada, alcaparras, picatostes y vinagreta de la casa.' },
+      { id: 'ens-4', name: 'CARPACCIO DE REMOLACHA', category: 'Ensaladas & Yogures', price: 12.00, description: 'Con tomate, pera, stracciatella de burrata y nueces.' },
+      { id: 'ens-5', name: 'ENSALADA BARDÍN DEL DÍA', category: 'Ensaladas & Yogures', price: 8.50, description: 'Pregunta por nuestra ensalada del día (Hazlo Menú por 12 € con bebida y café o postre).' },
+      { id: 'yog-1', name: 'YOGUR FRUTAS', category: 'Ensaladas & Yogures', price: 7.50, description: 'Yogur natural, granola, fruta de temporada y chía.' },
+      { id: 'yog-2', name: 'YOGUR COCO', category: 'Ensaladas & Yogures', price: 7.00, description: 'Yogur natural, coco deshidratado, miel y almendra.' },
+      { id: 'yog-3', name: 'YOGUR PLÁTANO', category: 'Ensaladas & Yogures', price: 7.50, description: 'Yogur natural, plátano, granola y crema de cacahuete.' },
 
-      // BAKERY & DULCES
-      { id: 'bak-1', name: 'Panqueques Dulces', category: 'Bakery & Dulces', price: '8,50 €', description: 'Esponjosos panqueques con Nutella y fruta de temporada.' },
-      { id: 'bak-2', name: 'Panqueques Salados', category: 'Bakery & Dulces', price: '9,50 €', description: 'Con bacon crujiente y huevo roto.' },
-      { id: 'bak-3', name: 'Croissant Simple / Mantequilla y Mermelada', category: 'Bakery & Dulces', price: '2,25 € / 2,80 €', description: 'Horneado cada mañana en nuestro obrador.' },
-      { id: 'bak-4', name: 'Croissant Almendras / Jamón York y Queso', category: 'Bakery & Dulces', price: '4,00 €', description: 'Crujiente por fuera y tierno por dentro.' },
-      { id: 'bak-5', name: 'Croissant Relleno (Pistacho, Nutella, Raffaello o Dulce de Leche)', category: 'Bakery & Dulces', price: '5,00 €', description: 'Generosamente relleno al momento.' },
-      { id: 'bak-6', name: 'Croissant Salmón, Aguacate y Ricotta', category: 'Bakery & Dulces', price: '6,00 €', description: 'Versión gourmet salada.' },
-      { id: 'bak-7', name: 'Tartas de la Casa / Banana Bread / Brownie', category: 'Bakery & Dulces', price: '3,50 € – 5,50 €', description: 'Repostería artesanal casera (Brownie con helado 5,50 €).' },
+      // BAKERY
+      { id: 'bak-1', name: 'PANQUEQUES DULCES', category: 'Bakery', price: 8.50, description: 'Nutella y fruta de temporada.' },
+      { id: 'bak-2', name: 'PANQUEQUES SALADOS', category: 'Bakery', price: 9.50, description: 'Bacon y huevo roto.' },
+      { id: 'bak-3', name: 'CROISSANT SIMPLE', category: 'Bakery', price: 2.25, description: 'Recién horneado cada mañana.' },
+      { id: 'bak-4', name: 'CROISSANT MANTEQUILLA Y MERMELADA', category: 'Bakery', price: 2.80, description: 'Servido con mantequilla y mermelada.' },
+      { id: 'bak-5', name: 'CROISSANT ALMENDRAS', category: 'Bakery', price: 4.00, description: 'Con crema y láminas de almendra tostada.' },
+      { id: 'bak-6', name: 'CROISSANT RELLENO (PISTACHO / NUTELLA / RAFFAELLO / DULCE DE LECHE)', category: 'Bakery', price: 5.00, description: 'Indica tu sabor favorito en las notas del pedido.' },
+      { id: 'bak-7', name: 'CROISSANT JAMÓN YORK Y QUESO', category: 'Bakery', price: 4.00, description: 'Horneado caliente.' },
+      { id: 'bak-8', name: 'CROISSANT TORTILLA DE PATATA, TOMATE Y MAYONESA', category: 'Bakery', price: 5.00, description: 'Especialidad salada.' },
+      { id: 'bak-9', name: 'CROISSANT SALMÓN, AGUACATE Y RICOTTA', category: 'Bakery', price: 6.00, description: 'Con salmón ahumado y aguacate fresco.' },
+      { id: 'bak-10', name: 'BANANA BREAD', category: 'Bakery', price: 4.00, description: 'Bizcocho casero de plátano.' },
+      { id: 'bak-11', name: 'TARTAS DE LA CASA', category: 'Bakery', price: 4.50, description: 'Porción de tarta artesanal del día.' },
+      { id: 'bak-12', name: 'BROWNIE', category: 'Bakery', price: 3.50, description: 'Brownie intenso de chocolate (con helado 5,50 €).' },
+      { id: 'bak-13', name: 'SURTIDO DE MINIBOLLERÍA (3 PIEZAS)', category: 'Bakery', price: 2.00, description: '3 piezas recién horneadas.' },
+
+      // BRUNCH
+      { id: 'bru-1', name: 'BRUNCH N° 1', category: 'Brunch', price: 19.00, description: 'Zumo de naranja + Café/Té + Croissant recién hecho + Yogur del día + A elegir: Huevos Bardín, Tostada Mediterránea o Tostada Budapest.' },
+      { id: 'bru-2', name: 'BRUNCH N° 2', category: 'Brunch', price: 19.00, description: 'Zumo según variedades disponibles + Café a escoger + Pieza dulce + A elegir: Bagel Bacon o Tostada Madrid.' },
+      { id: 'bru-3', name: 'BRUNCH N° 3 (PARA 2 PERSONAS)', category: 'Brunch', price: 34.00, description: '2 zumos de naranja + 2 cafés/tés + 2 yogures del día + Surtido de mini bollería + Variedad de panes + Huevos a la sartén con salmón ahumado, jamón serrano, queso manchego, aguacate y tomate rallado.' },
 
       // ZUMOS & SMOOTHIES
-      { id: 'zum-1', name: 'Zumo de Naranja Recién Exprimido', category: 'Zumos & Smoothies', price: '4,80 €', description: 'Naranjas valencianas exprimidas al momento.' },
-      { id: 'zum-2', name: 'Zumos Naturales (Valencia, Shanghái, Sonora)', category: 'Zumos & Smoothies', price: '6,00 €', description: 'Naranja y jengibre, o pepino, hierbabuena, jengibre y limón.' },
-      { id: 'zum-3', name: 'Limonadas Artesanales (Hierbabuena, Frutos Rojos, Maracuyá)', category: 'Zumos & Smoothies', price: '5,00 € / 6,50 €', description: 'Preparadas al momento con fruta natural.' },
-      { id: 'zum-4', name: 'Smoothies de Fruta (Oslo, Bilbao, Copenhague, Toronto, Estocolmo, Puerto Rico)', category: 'Zumos & Smoothies', price: '7,50 €', description: 'Batidos cremosos de fruta natural (Sunset Power con proteína 8,50 €).' },
-      { id: 'zum-5', name: 'Batidos Helados (Nutella o Pistacho)', category: 'Zumos & Smoothies', price: '6,00 €', description: 'Con helado de caramelo salado o helado de turrón.' },
+      { id: 'zum-1', name: 'ZUMO DE NARANJA RECIÉN EXPRIMIDO', category: 'Zumos & Smoothies', price: 4.80, description: 'Naranjas naturales exprimidas al momento.' },
+      { id: 'zum-2', name: 'ZUMO VALENCIA / SHANGHÁI / SONORA', category: 'Zumos & Smoothies', price: 6.00, description: 'Naranja y jengibre, o pepino, hierbabuena, jengibre y limón.' },
+      { id: 'zum-3', name: 'LIMONADA CON HIERBABUENA', category: 'Zumos & Smoothies', price: 5.00, description: 'Refrescante y natural.' },
+      { id: 'zum-4', name: 'LIMONADA DE FRUTOS ROJOS / FRUTA DE LA PASIÓN', category: 'Zumos & Smoothies', price: 6.50, description: 'Preparada al momento con fruta natural.' },
+      { id: 'zum-5', name: 'SMOOTHIE NATURAL (OSLO, BILBAO, COPENHAGUE, TORONTO, ESTOCOLMO, PUERTO RICO)', category: 'Zumos & Smoothies', price: 7.50, description: 'Batidos de fruta natural (indica el sabor en notas).' },
+      { id: 'zum-6', name: 'SMOOTHIE SUNSET POWER', category: 'Zumos & Smoothies', price: 8.50, description: 'Mango, plátano, cúrcuma, jengibre, dátil y proteína.' },
+      { id: 'zum-7', name: 'BATIDO HELADO NUTELLA O PISTACHO', category: 'Zumos & Smoothies', price: 6.00, description: 'Con helado de caramelo salado o helado de turrón.' },
 
       // CÓCTELES & COPAS
-      { id: 'coc-1', name: 'Aperitivos (Mimosa, Agua de Valencia, Aperol Spritz, Vermut)', category: 'Cócteles & Copas', price: '4,50 € – 5,50 €', description: 'Perfectos para el aperitivo en el centro de Alicante.' },
-      { id: 'coc-2', name: 'Cócteles con Café (Espresso Martini, Café Negroni, Carajillo Fusion 43, Rum & Roast)', category: 'Cócteles & Copas', price: '7,00 €', description: 'Coctelería de especialidad elaborada con nuestro café orgánico.' },
-      { id: 'coc-3', name: 'Cócteles Clásicos & Tropicales (Mojito, Piña Colada, Margarita, Paloma, Oasis Bardín)', category: 'Cócteles & Copas', price: '8,00 €', description: 'También disponibles Mocktails sin alcohol por 7,00 €.' },
-      { id: 'coc-4', name: 'Ginebras, Whiskies, Rones & Destilados Premium', category: 'Cócteles & Copas', price: '6,00 € – 25,50 €', description: 'Hendricks, Gin Alkkemist, Etsu Yuzu, Whisky japonés Hatozaki, Bourbon Blantons, Ron Doorlys XO y más.' }
+      { id: 'coc-1', name: 'MIMOSA', category: 'Cócteles & Copas', price: 4.50, description: 'Zumo de naranja natural y cava.' },
+      { id: 'coc-2', name: 'AGUA DE VALENCIA / APEROL SPRITZ', category: 'Cócteles & Copas', price: 5.00, description: 'Aperitivo clásico servido bien frío.' },
+      { id: 'coc-3', name: 'VERMUT ANA CABALLO (BLANCO O ROJO)', category: 'Cócteles & Copas', price: 5.50, description: 'Servido con hielo y rodaja de cítrico.' },
+      { id: 'coc-4', name: 'ESPRESSO MARTINI (CLÁSICO / AVELLANA / CHOCOLATE / BAILEYS)', category: 'Cócteles & Copas', price: 7.00, description: 'Cóctel de autor elaborado con nuestro café orgánico.' },
+      { id: 'coc-5', name: 'CAFÉ NEGRONI / CARAJILLO FUSION 43 / RUM & ROAST', category: 'Cócteles & Copas', price: 7.00, description: 'Coctelería de especialidad con café.' },
+      { id: 'coc-6', name: 'MOJITO / PIÑA COLADA / MARGARITA / PALOMA / OASIS BARDÍN', category: 'Cócteles & Copas', price: 8.00, description: 'Cócteles clásicos y tropicales (Mocktails sin alcohol 7,00 €).' }
     ];
 
-    let activeCategory = 'Destacados';
+    let activeCategory = 'Todo';
     let searchQuery = '';
+    let cart = [];
+    let lastOrderConfirmation = null;
+    let orderCustomer = {
+      name: '',
+      phone: '',
+      pickupTime: 'En 20 min',
+      notes: ''
+    };
 
     // Efecto de barra superior transparente que cambia a crema/blanca al hacer scroll
     window.addEventListener('scroll', () => {
@@ -617,6 +635,72 @@
         }
       }
     });
+
+    function formatPrice(num) {
+      return Number(num || 0).toFixed(2).replace('.', ',') + ' €';
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const el = document.getElementById('toast-notification');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function updateCartBadges() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      const b1 = document.getElementById('cart-badge');
+      const b2 = document.getElementById('cart-badge-section');
+      if (b1) b1.textContent = count;
+      if (b2) b2.textContent = count;
+    }
+
+    function addToCart(itemId) {
+      const item = MENU_ITEMS.find(m => m.id === itemId);
+      if (!item) return;
+      const existing = cart.find(c => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      }
+      updateCartBadges();
+      renderMenuItems();
+      renderCartDrawer();
+      showToast(`Añadido: ${item.name}`);
+    }
+
+    function changeCartQty(itemId, delta) {
+      const idx = cart.findIndex(c => c.id === itemId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartBadges();
+      renderMenuItems();
+      renderCartDrawer();
+    }
+
+    function openCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      if (!drawer) return;
+      drawer.classList.remove('hidden');
+      renderCartDrawer();
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('cart-drawer');
+      if (!drawer) return;
+      drawer.classList.add('hidden');
+    }
 
     function selectMenuCategory(category) {
       activeCategory = category;
@@ -649,15 +733,56 @@
         const isActive = activeCategory === cat;
         return `
           <button type="button" onclick="selectMenuCategory('${cat}')"
-            class="pb-2.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase whitespace-nowrap transition cursor-pointer border-b-2 ${
+            class="px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition cursor-pointer border ${
               isActive
-                ? 'border-[#8C3B2B] text-[#1C1917] font-semibold'
-                : 'border-transparent text-[#78716C] hover:text-[#1C1917] font-medium'
+                ? 'bg-[#1C1917] text-white border-[#1C1917] font-semibold'
+                : 'bg-white text-[#44403C] border-stone-200 hover:border-stone-400 font-medium'
             }">
             ${cat}
           </button>
         `;
       }).join('');
+    }
+
+    function renderMenuRowHtml(item) {
+      const entry = cart.find(c => c.id === item.id);
+      const qty = entry ? entry.qty : 0;
+
+      return `
+        <div class="py-4 border-b border-stone-200/80 flex items-start justify-between gap-4">
+          <div class="min-w-0 pr-2">
+            <h4 class="text-xs sm:text-[13px] font-semibold tracking-[0.04em] uppercase text-[#1C1917]">
+              ${item.name}
+            </h4>
+            ${item.description ? `
+              <p class="text-xs text-[#78716C] mt-1 leading-relaxed font-normal">
+                ${item.description}
+              </p>
+            ` : ''}
+          </div>
+
+          <div class="flex flex-col items-end shrink-0 gap-1.5">
+            <span class="text-xs sm:text-sm font-bold text-[#1C1917]">
+              ${formatPrice(item.price)}
+            </span>
+
+            ${qty > 0 ? `
+              <div class="inline-flex items-center gap-2 bg-white border border-[#1C1917] rounded-full px-2 py-0.5">
+                <button type="button" onclick="changeCartQty('${item.id}', -1)"
+                  class="w-5 h-5 text-xs font-bold text-[#1C1917] hover:opacity-60 cursor-pointer">−</button>
+                <span class="text-xs font-bold text-[#1C1917] min-w-[1rem] text-center">${qty}</span>
+                <button type="button" onclick="changeCartQty('${item.id}', 1)"
+                  class="w-5 h-5 text-xs font-bold text-[#1B5E3A] hover:opacity-60 cursor-pointer">+</button>
+              </div>
+            ` : `
+              <button type="button" onclick="addToCart('${item.id}')"
+                class="px-3 py-1 rounded-full bg-white hover:bg-[#1C1917] text-[#1C1917] hover:text-white border border-stone-300 hover:border-[#1C1917] text-[11px] font-semibold transition cursor-pointer">
+                Añadir +
+              </button>
+            `}
+          </div>
+        </div>
+      `;
     }
 
     function renderMenuItems() {
@@ -667,7 +792,7 @@
 
       const q = searchQuery.trim().toLowerCase();
       const filtered = MENU_ITEMS.filter(item => {
-        const matchesCat = q.length > 0 ? true : item.category === activeCategory;
+        const matchesCat = q.length > 0 || activeCategory === 'Todo' ? true : item.category === activeCategory;
         const matchesQuery = !q ||
           item.name.toLowerCase().includes(q) ||
           item.description.toLowerCase().includes(q) ||
@@ -682,58 +807,212 @@
       }
       if (emptyState) emptyState.classList.add('hidden');
 
-      grid.innerHTML = filtered.map(item => {
-        if (item.image) {
+      if (activeCategory === 'Todo' && !q) {
+        const categoriesWithoutTodo = MENU_CATEGORIES.filter(c => c !== 'Todo');
+        grid.innerHTML = categoriesWithoutTodo.map(cat => {
+          const itemsInCat = filtered.filter(i => i.category === cat);
+          if (itemsInCat.length === 0) return '';
           return `
-            <article class="group bg-white border border-stone-200/80 rounded-sm overflow-hidden flex flex-col justify-between transition hover:shadow-md">
-              <div class="aspect-[16/10] w-full overflow-hidden bg-[#EAE3D5]">
-                <img src="${item.image}" alt="${item.name}" loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="space-y-2">
+              <h3 class="font-editorial text-2xl sm:text-3xl text-[#1C1917] font-semibold pb-2 border-b border-stone-300">
+                ${cat}
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+                ${itemsInCat.map(item => renderMenuRowHtml(item)).join('')}
               </div>
-              <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <div class="flex items-baseline justify-between gap-4">
-                    <h3 class="font-editorial text-2xl text-[#1C1917] font-medium">${item.name}</h3>
-                    <span class="text-sm font-semibold text-[#1C1917] shrink-0">${item.price}</span>
-                  </div>
-                  <p class="text-xs sm:text-sm text-[#57534E] mt-2 leading-relaxed font-light">${item.description}</p>
-                </div>
-                ${item.tag ? `
-                  <div>
-                    <span class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase px-2.5 py-1 bg-[#F4EFE6] text-[#8C3B2B] border border-stone-200 rounded-sm">
-                      ${item.tag}
-                    </span>
-                  </div>
-                ` : ''}
-              </div>
-            </article>
-          `;
-        }
-
-        return `
-          <article class="bg-white/80 hover:bg-white border border-stone-200/80 rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-3 transition">
-            <div>
-              <div class="flex items-baseline justify-between gap-4">
-                <h3 class="font-editorial text-xl sm:text-2xl text-[#1C1917] font-medium">${item.name}</h3>
-                <span class="text-xs sm:text-sm font-semibold text-[#8C3B2B] shrink-0">${item.price}</span>
-              </div>
-              <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed font-light">${item.description}</p>
             </div>
-            ${item.tag ? `
-              <div>
-                <span class="inline-block text-[10px] font-semibold tracking-[0.18em] uppercase px-2 py-0.5 bg-[#F4EFE6] text-[#8C3B2B] rounded-sm">
-                  ${item.tag}
-                </span>
-              </div>
-            ` : ''}
-          </article>
+          `;
+        }).join('');
+        return;
+      }
+
+      grid.innerHTML = `
+        <div class="space-y-2">
+          <h3 class="font-editorial text-2xl sm:text-3xl text-[#1C1917] font-semibold pb-2 border-b border-stone-300">
+            ${q ? 'Resultados de búsqueda' : activeCategory}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+            ${filtered.map(item => renderMenuRowHtml(item)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitBardinOrder(event) {
+      event.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = (document.getElementById('ord-name')?.value || '').trim();
+      const phone = (document.getElementById('ord-phone')?.value || '').trim();
+      const pickupTime = document.getElementById('ord-time')?.value || 'En 20 min';
+      const notes = (document.getElementById('ord-notes')?.value || '').trim();
+
+      if (!name || !phone) {
+        showToast('Por favor, indica tu nombre y teléfono');
+        return;
+      }
+
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const code = '#CB-' + Math.floor(100 + Math.random() * 900);
+
+      lastOrderConfirmation = {
+        code,
+        name,
+        phone,
+        pickupTime,
+        notes,
+        items: [...cart],
+        total
+      };
+
+      cart = [];
+      updateCartBadges();
+      renderMenuItems();
+      renderCartDrawer();
+      showToast(`Pedido ${code} preparado`);
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-drawer-body');
+      if (!body) return;
+
+      if (lastOrderConfirmation) {
+        const ord = lastOrderConfirmation;
+        const summaryLines = ord.items.map(i => `• ${i.qty}x ${i.name} (${formatPrice(i.price * i.qty)})`).join('%0A');
+        const waText = `Hola Café Bardín, quiero realizar el pedido ${ord.code} a nombre de ${ord.name} (Tel: ${ord.phone}) para recoger (${ord.pickupTime}):%0A${summaryLines}%0ATotal: ${formatPrice(ord.total)}${ord.notes ? '%0ANotas: ' + ord.notes : ''}`;
+
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Pedido listo para enviar</span>
+              <h4 class="font-editorial text-2xl text-[#1C1917]">Referencia ${ord.code}</h4>
+              <p class="text-xs text-[#57534E]">Recogida en <strong>C/ San Fernando, 46</strong> · ${ord.pickupTime}</p>
+            </div>
+
+            <ul class="divide-y divide-stone-200 bg-white border border-stone-200 rounded-xl p-4 text-xs">
+              ${ord.items.map(i => `
+                <li class="py-2 flex justify-between gap-2">
+                  <span><strong>${i.qty}x</strong> ${i.name}</span>
+                  <span class="font-bold">${formatPrice(i.price * i.qty)}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <div class="flex justify-between items-center font-bold text-base">
+              <span>Total estimado</span>
+              <span class="text-[#8C3B2B]">${formatPrice(ord.total)}</span>
+            </div>
+
+            <a href="https://wa.me/${BARDIN_PHONE}?text=${waText}" target="_blank" rel="noopener noreferrer"
+              class="block w-full text-center py-3 px-4 rounded-full bg-[#1B5E3A] hover:bg-[#14472C] text-white font-semibold text-xs uppercase tracking-[0.14em] transition">
+              Confirmar pedido por WhatsApp
+            </a>
+
+            <a href="tel:+34865516659"
+              class="block w-full text-center py-3 px-4 rounded-full bg-white border border-stone-300 text-[#1C1917] font-semibold text-xs uppercase tracking-[0.14em] transition">
+              O llamar al 865 51 66 59
+            </a>
+
+            <button type="button" onclick="lastOrderConfirmation = null; closeCartDrawer();"
+              class="w-full py-2 text-xs text-[#78716C] hover:text-[#1C1917] underline cursor-pointer">
+              Volver a la carta
+            </button>
+          </div>
         `;
-      }).join('');
+        return;
+      }
+
+      if (cart.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <p class="font-editorial text-2xl text-[#1C1917]">Tu pedido está vacío</p>
+            <p class="text-xs text-[#78716C] max-w-xs mx-auto leading-relaxed">
+              Pulsa <strong>«Añadir +»</strong> en cualquier café, tostada, brunch o cóctel de la carta para preparar tu encargo.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+      body.innerHTML = `
+        <div class="space-y-6">
+          <ul class="divide-y divide-stone-200 bg-white border border-stone-200 rounded-xl px-4">
+            ${cart.map(item => `
+              <li class="py-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-[#1C1917] uppercase truncate">${item.name}</div>
+                  <div class="text-xs text-[#78716C] mt-0.5">${formatPrice(item.price)} c/u</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="changeCartQty('${item.id}', -1)"
+                    class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 font-bold text-xs cursor-pointer">−</button>
+                  <span class="text-xs font-bold min-w-[1.25rem] text-center">${item.qty}</span>
+                  <button type="button" onclick="changeCartQty('${item.id}', 1)"
+                    class="w-7 h-7 rounded-full bg-[#1B5E3A] text-white font-bold text-xs cursor-pointer">+</button>
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+
+          <div class="flex items-center justify-between border-t border-stone-200 pt-3">
+            <span class="text-xs font-semibold text-[#57534E]">Total del pedido</span>
+            <span class="text-lg font-bold text-[#1C1917]">${formatPrice(total)}</span>
+          </div>
+
+          <form onsubmit="submitBardinOrder(event)" class="space-y-3.5 border-t border-stone-200 pt-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#1C1917] mb-1">Tu nombre *</label>
+              <input id="ord-name" type="text" required value="${orderCustomer.name}"
+                oninput="orderCustomer.name = this.value"
+                placeholder="Ej. Ana García"
+                class="w-full px-3.5 py-2.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1C1917]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#1C1917] mb-1">Teléfono *</label>
+              <input id="ord-phone" type="tel" required value="${orderCustomer.phone}"
+                oninput="orderCustomer.phone = this.value"
+                placeholder="Ej. 600 123 456"
+                class="w-full px-3.5 py-2.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1C1917]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#1C1917] mb-1">¿Cuándo pasas a recogerlo?</label>
+              <select id="ord-time" onchange="orderCustomer.pickupTime = this.value"
+                class="w-full px-3.5 py-2.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1C1917]">
+                <option value="En 15-20 min">En 15-20 min</option>
+                <option value="En 30 min">En 30 min</option>
+                <option value="A las 10:30">A las 10:30</option>
+                <option value="A las 11:30">A las 11:30</option>
+                <option value="A las 13:30">A las 13:30</option>
+                <option value="A las 14:00">A las 14:00</option>
+                <option value="A las 18:00">A las 18:00</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#1C1917] mb-1">Notas (leche vegetal, sabor, alergias...)</label>
+              <input id="ord-notes" type="text" value="${orderCustomer.notes}"
+                oninput="orderCustomer.notes = this.value"
+                placeholder="Ej. Con leche de avena, croissant de pistacho..."
+                class="w-full px-3.5 py-2.5 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:border-[#1C1917]" />
+            </div>
+
+            <button type="submit"
+              class="w-full py-3.5 px-4 rounded-full bg-[#1B5E3A] hover:bg-[#14472C] text-white font-semibold text-xs uppercase tracking-[0.16em] transition cursor-pointer">
+              Continuar con el pedido (${formatPrice(total)})
+            </button>
+          </form>
+        </div>
+      `;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       renderMenuTabs();
       renderMenuItems();
+      updateCartBadges();
       const heroVid = document.getElementById('hero-video');
       if (heroVid) {
         heroVid.muted = true;
