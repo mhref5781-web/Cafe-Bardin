@@ -102,19 +102,16 @@
   <!-- HERO PRINCIPAL DE PANTALLA COMPLETA CON VÍDEO DE FONDO (ESTILO INTI)  -->
   <!-- ===================================================================== -->
   <section id="inicio" class="relative min-h-[92vh] sm:min-h-screen flex items-end pb-14 sm:pb-20 pt-28 overflow-hidden bg-[#161310] text-white">
-    <!-- Vídeo local del local (hero.mp4 o hero.mov) + respaldo fotográfico animado -->
-    <div class="absolute inset-0 z-0 overflow-hidden">
+    <!-- Vídeo local del local (hero.mp4) + respaldo fotográfico -->
+    <div class="absolute inset-0 z-0 overflow-hidden bg-[#161310]">
       <img src="interior-bardin.jpg" alt="Interior de Café Bardín en Alicante"
         onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=85';"
-        class="w-full h-full object-cover opacity-45 animate-slow-pan" />
-      <video id="hero-video" autoplay loop muted playsinline preload="auto"
-        class="absolute inset-0 w-full h-full object-cover z-[1]">
-        <source src="./hero.mp4" type="video/mp4" />
-        <source src="./hero.mov" type="video/quicktime" />
-        <source src="./hero.mov" />
+        class="w-full h-full object-cover opacity-35 animate-slow-pan" />
+      <video id="hero-video" src="./hero.mp4" autoplay loop muted playsinline preload="auto"
+        class="absolute inset-0 w-full h-full object-cover z-[2] bg-transparent">
       </video>
       <!-- Degradado oscuro sutil para legibilidad editorial -->
-      <div class="absolute inset-0 z-[2] bg-gradient-to-t from-black/80 via-black/30 to-black/30 pointer-events-none"></div>
+      <div class="absolute inset-0 z-[3] bg-gradient-to-t from-black/80 via-black/25 to-black/25 pointer-events-none"></div>
     </div>
 
     <!-- Contenido editorial inferior izquierdo -->
@@ -1017,13 +1014,16 @@
       if (heroVid) {
         heroVid.muted = true;
         heroVid.defaultMuted = true;
+        heroVid.load();
         const tryPlay = () => {
           heroVid.play().catch(() => {});
         };
         tryPlay();
+        heroVid.addEventListener('loadedmetadata', tryPlay, { once: true });
         heroVid.addEventListener('canplay', tryPlay, { once: true });
         heroVid.addEventListener('loadeddata', tryPlay, { once: true });
         document.addEventListener('pointerdown', tryPlay, { once: true });
+        document.addEventListener('touchstart', tryPlay, { once: true });
         document.addEventListener('scroll', tryPlay, { once: true });
       }
     });
