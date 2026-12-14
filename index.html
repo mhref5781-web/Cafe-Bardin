@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Bardín · Café Orgánico, Brunch &amp; Cócteles en Alicante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FBF8F3;
+      --bg-warm: #F4EFE6;
+      --ink-dark: #1C1917;
+      --ink-muted: #57534E;
+      --accent-terracotta: #8C3B2B;
+      --accent-terracotta-hover: #702D20;
+      --accent-gold: #C69C6D;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Animación sutil tipo Ken Burns por si el vídeo tarda en cargar o en modo ahorro de datos */
+    @keyframes slowPan {
+      0% { transform: scale(1.02) translate(0, 0); }
+      50% { transform: scale(1.08) translate(-1%, -1%); }
+      100% { transform: scale(1.02) translate(0, 0); }
+    }
+    .animate-slow-pan {
+      animation: slowPan 22s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#FBF8F3] text-[#1C1917] antialiased selection:bg-[#8C3B2B] selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- CABECERA EDITORIAL TRANSPARENTE -> SÓLIDA AL HACER SCROLL             -->
+  <!-- ===================================================================== -->
+  <header id="main-navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-white/15 bg-gradient-to-b from-black/65 via-black/30 to-transparent text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      <!-- Marca / Logotipo -->
+      <a href="#inicio" class="flex items-center gap-3 group min-w-0">
+        <!-- Emblema circular estilo cúpula de Café Bardín -->
+        <div id="nav-logo-badge" class="w-10 h-10 rounded-full border border-white/60 flex items-center justify-center shrink-0 transition-colors">
+          <svg viewBox="0 0 48 48" class="w-7 h-7 fill-none stroke-current" stroke-width="1.8">
+            <circle cx="24" cy="24" r="21" />
+            <path d="M14 29 C14 21, 34 21, 34 29" />
+            <path d="M12 29 H36 M13 33 H35" />
+            <path d="M16 33 V39 M32 33 V39" />
+            <ellipse cx="24" cy="36" rx="3" ry="2.2" fill="currentColor" />
+            <path d="M24 14 V21 M20 17 C18 15, 21 13, 24 16 C27 13, 30 15, 28 17" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="font-editorial text-xl sm:text-2xl tracking-[0.18em] uppercase font-semibold block leading-none">
+            CAFÉ BARDÍN
+          </span>
+          <span id="nav-sub" class="text-[10px] tracking-[0.24em] uppercase opacity-80 block mt-1 truncate">
+            Café · Brunch · Copas · Alicante
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegación central (estilo Inti) -->
+      <nav class="hidden md:flex items-center gap-9 text-xs font-medium tracking-[0.22em] uppercase">
+        <a href="#historia" class="hover:opacity-70 transition">Nuestra Historia</a>
+        <a href="#carta" class="hover:opacity-70 transition">La Carta</a>
+        <a href="#menu-dia" class="hover:opacity-70 transition">Menú &amp; Eventos</a>
+        <a href="#visitanos" class="hover:opacity-70 transition">Visítanos</a>
+      </nav>
+
+      <!-- Botón de acción derecha -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="tel:+34865516659"
+          class="bg-[#8C3B2B] hover:bg-[#702D20] text-white text-[11px] sm:text-xs font-semibold tracking-[0.18em] uppercase px-4 sm:px-5 py-2.5 sm:py-3 rounded-sm transition shadow-sm">
+          Reservar · 865 51 66 59
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 00 / HERO CON VÍDEO DE ENTRADA AL LOCAL EN PANTALLA COMPLETA          -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative w-full h-[94vh] min-h-[600px] max-h-[960px] flex items-end overflow-hidden bg-[#181512]">
+    <!-- Vídeo de fondo en bucle (sube tu vídeo como hero.mp4 junto al index.html) -->
+    <video id="hero-video" autoplay muted loop playsinline poster="salon-hero.jpg"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]">
+      <source src="hero.mp4" type="video/mp4" />
+      <source src="hero.mov" type="video/quicktime" />
+    </video>
+
+    <!-- Capa de degradado editorial para legibilidad impecable -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/45 pointer-events-none"></div>
+
+    <!-- Contenido inferior izquierdo estilo Inti -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 pb-14 sm:pb-20">
+      <div class="max-w-2xl text-white space-y-5">
+        <div class="space-y-1">
+          <span class="font-editorial text-2xl sm:text-3xl tracking-[0.22em] uppercase block">
+            CAFÉ BARDÍN
+          </span>
+          <span class="text-[11px] tracking-[0.28em] uppercase text-[#E5D3B3] block">
+            C/ San Fernando, 46 · Centro de Alicante
+          </span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[64px] font-normal leading-[1.06] tracking-tight">
+          Un rincón que merece <em class="italic font-normal text-[#F3E5CE]">cruzar la ciudad.</em>
+        </h1>
+
+        <p class="text-sm sm:text-base text-stone-200 font-light leading-relaxed max-w-xl">
+          Café orgánico de especialidad, brunch artesanal, dulces caseros y coctelería de autor en el corazón de Alicante desde 2017.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3.5">
+          <a href="#carta"
+            class="bg-[#8C3B2B] hover:bg-[#702D20] text-white text-xs font-semibold tracking-[0.2em] uppercase px-6 py-3.5 rounded-sm transition">
+            Explorar la carta
+          </a>
+          <a href="tel:+34865516659"
+            class="bg-black/45 hover:bg-black/70 text-white border border-white/40 text-xs font-semibold tracking-[0.2em] uppercase px-6 py-3.5 rounded-sm backdrop-blur-xs transition">
+            Llamar para reservar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 01 / NUESTRA HISTORIA (CON EL RELATO REAL DE EVELYN PETRO)            -->
+  <!-- ===================================================================== -->
+  <section id="historia" class="py-20 sm:py-28 bg-[#FBF8F3] border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Columna de texto editorial -->
+      <div class="lg:col-span-6 space-y-6">
+        <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8C3B2B] block">
+          01 / Nuestra Historia
+        </span>
+
+        <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] text-[#1C1917]">
+          Café orgánico, servido <em class="italic font-normal text-[#8C3B2B]">con alma.</em>
+        </h2>
+
+        <div class="space-y-4 text-sm sm:text-[15px] text-[#44403C] leading-relaxed font-normal">
+          <p>
+            <strong>Café Bardín abrió sus puertas en 2017</strong>, trayendo un compromiso con la calidad y la comunidad al corazón de Alicante.
+          </p>
+          <p>
+            Siempre hemos tenido como objetivo crear un espacio acogedor donde los locales y visitantes puedan disfrutar de comida y bebida excepcionales.
+          </p>
+          <p>
+            Nos enorgullecemos de servir solo el mejor café orgánico, junto con un menú diverso que incluye dulces artesanales, batidos frescos y cócteles cuidadosamente elaborados. Cada oferta refleja nuestra dedicación a la calidad y el sabor.
+          </p>
+          <p>
+            Como negocio familiar y dirigido por mujeres, nos esforzamos por crear un ambiente acogedor para todos. Esperamos verte pronto.
+          </p>
+        </div>
+
+        <!-- Firma de Evelyn Petro -->
+        <div class="pt-3 flex items-center gap-4 border-t border-stone-200">
+          <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-[#C69C6D] bg-[#F4EFE6] shrink-0 flex items-center justify-center">
+            <img src="evelyn.jpg" alt="Evelyn Petro - Café Bardín"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover" />
+            <span style="display:none;" class="font-editorial text-xl font-bold text-[#8C3B2B]">EP</span>
+          </div>
+          <div>
+            <p class="font-editorial italic text-2xl text-[#1C1917] leading-none">
+              Con amor, Evelyn Petro
+            </p>
+            <span class="text-xs text-[#78716C] mt-1 block">Fundadora · Café Bardín Alicante</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna visual derecha (Foto del interior / vitrina de Café Bardín) -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-sm overflow-hidden shadow-xl bg-[#EAE3D5] aspect-[4/3]">
+          <img src="interior-bardin.jpg" alt="Interior acogedor de Café Bardín en Alicante"
+            onerror="this.src='https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80';"
+            class="w-full h-full object-cover" />
+          <div class="absolute bottom-4 left-4 bg-[#FBF8F3]/95 backdrop-blur-xs px-4 py-2.5 rounded-sm border border-stone-200">
+            <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8C3B2B] block">Desde 2017</span>
+            <span class="font-editorial text-base text-[#1C1917]">C/ San Fernando, 46 · Alicante</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BANDA PANORÁMICA INTERMEDIA (ESTILO INTI "FROM OUR KITCHEN")          -->
+  <!-- ===================================================================== -->
+  <section class="relative w-full h-[380px] sm:h-[460px] flex items-end overflow-hidden bg-[#1C1917]">
+    <img src="salon-panoramico.jpg" alt="Salón de Café Bardín"
+      onerror="this.src='https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1600&q=80';"
+      class="absolute inset-0 w-full h-full object-cover opacity-70" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 pb-12 sm:pb-16 text-white">
+      <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#E5D3B3] block mb-2">
+        Hecho para compartir
+      </span>
+      <h3 class="font-editorial text-3xl sm:text-5xl font-normal leading-tight max-w-xl">
+        De nuestra barra y cocina directamente a tu mesa.
+      </h3>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 02 / LA CARTA COMPLETA DE CAFÉ BARDÍN (CON PESTAÑAS Y BUSCADOR)       -->
+  <!-- ===================================================================== -->
+  <section id="carta" class="py-20 sm:py-28 bg-[#FBF8F3]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
+      <!-- Encabezado editorial de La Carta -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8C3B2B] block">
+            02 / La Carta
+          </span>
+          <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] text-[#1C1917]">
+            Empieza con <em class="italic font-normal text-[#8C3B2B]">algo especial.</em>
+          </h2>
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Café orgánico de especialidad, tostadas de autor, huevos benedictinos, brunch completos, bowls saludables y nuestra carta de cócteles y destilados.
+          </p>
+        </div>
+
+        <!-- Buscador limpio -->
+        <div class="relative w-full md:w-72 shrink-0">
+          <input id="menu-search" type="text" oninput="handleMenuSearch(this.value)"
+            placeholder="Buscar café, tostada, brunch, mojito..."
+            class="w-full bg-white border border-stone-300 rounded-sm px-4 py-2.5 text-xs text-[#1C1917] placeholder:text-stone-400 focus:outline-none focus:border-[#8C3B2B]" />
+          <button id="clear-menu-search" type="button" onclick="clearMenuSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-stone-400 hover:text-stone-800 cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de categorías estilo Inti (mayúsculas espaciadas + línea inferior activa) -->
+      <div class="border-b border-stone-200">
+        <div id="menu-category-tabs" class="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar pb-3"></div>
+      </div>
+
+      <!-- Grid de productos de la categoría activa -->
+      <div id="menu-items-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+
+      <!-- Estado vacío si no hay coincidencias -->
+      <div id="menu-empty-state" class="hidden text-center py-14 bg-[#F4EFE6] rounded-sm border border-stone-200 space-y-3">
+        <p class="font-editorial text-2xl text-[#1C1917]">No hemos encontrado ese plato o bebida</p>
+        <p class="text-xs text-[#57534E]">Prueba con otra palabra o vuelve a ver toda la carta.</p>
+        <button type="button" onclick="clearMenuSearch(); selectMenuCategory('Destacados');"
+          class="px-5 py-2.5 bg-[#8C3B2B] text-white text-xs tracking-[0.18em] uppercase font-semibold rounded-sm cursor-pointer">
+          Ver destacados
+        </button>
+      </div>
+
+      <!-- Nota de pie de carta -->
+      <div class="pt-6 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#57534E]">
+        <p>Precios en euros (€) con IVA incluido · Disponemos de leches vegetales y opciones sin gluten bajo petición.</p>
+        <a href="tel:+34865516659"
+          class="inline-flex items-center justify-center bg-[#8C3B2B] hover:bg-[#702D20] text-white font-semibold tracking-[0.18em] uppercase px-5 py-3 rounded-sm transition shrink-0">
+          Reservar mesa · 865 51 66 59
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MENÚ DEL DÍA (MIÉRCOLES Y BAJO RESERVA) + EVENTOS PRIVADOS            -->
+  <!-- ===================================================================== -->
+  <section id="menu-dia" class="py-20 sm:py-24 bg-[#F4EFE6] border-y border-stone-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Tarjeta del Menú del Día 15 € -->
+      <div class="lg:col-span-7 bg-[#FBF8F3] border border-stone-200 p-7 sm:p-10 rounded-sm shadow-xs space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <span class="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#8C3B2B] block">
+              Todos los miércoles · Y bajo reserva
+            </span>
+            <h3 class="font-editorial text-3xl sm:text-4xl text-[#1C1917] mt-1">
+              Menú del Día · Mediodía
+            </h3>
+          </div>
+          <div class="text-right">
+            <span class="font-editorial text-4xl font-semibold text-[#8C3B2B]">15 €</span>
+            <span class="block text-[11px] text-[#57534E]">Servicio a las 14:00 h</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs sm:text-sm text-[#44403C]">
+          <div class="space-y-2">
+            <h4 class="font-semibold tracking-[0.16em] uppercase text-[11px] text-[#8C3B2B]">Entrantes (a elegir)</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li>Crema del día</li>
+              <li>Ensalada de la casa</li>
+              <li>Batata asada con burrata, frutos secos y pesto casero</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="font-semibold tracking-[0.16em] uppercase text-[11px] text-[#8C3B2B]">Principales (ejemplos)</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li>Tortelones de espinaca y ricotta con salsa de calabaza</li>
+              <li>Pollo al horno confitado con patatas al bastón y guacamole</li>
+              <li>Solomillo de cerdo a la pimienta verde y champiñones</li>
+              <li>Bacalao confitado sobre asadillo de pimientos rojos</li>
+              <li>Redondo de ternera con vegetales y patata baby</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-[#F4EFE6] p-4 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <span><strong>Incluye:</strong> Bebida (copa de vino, cerveza o refresco) + Postre o Café.</span>
+          <span class="text-[#8C3B2B] font-semibold">Reserva hasta las 11:30 h</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Salón Privado & Eventos -->
+      <div class="lg:col-span-5 bg-[#1C1917] text-white p-7 sm:p-10 rounded-sm space-y-6">
+        <span class="text-[11px] font-semibold tracking-[0.24em] uppercase text-[#C69C6D] block">
+          Celebraciones &amp; Grupos
+        </span>
+        <h3 class="font-editorial text-3xl sm:text-4xl font-normal leading-tight">
+          Salón privado y menús personalizados
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-300 leading-relaxed font-light">
+          En Café Bardín diseñamos menús a medida para adaptarnos a tus gustos. Para celebraciones especiales, reuniones o eventos privados, ponemos a tu disposición nuestro <strong>salón privado</strong> o la <strong>reserva completa del local</strong> con atención personalizada.
+        </p>
+        <div class="pt-2 space-y-2 text-xs text-stone-300 border-t border-white/15">
+          <div>📞 Teléfono directo: <a href="tel:+34865516659" class="text-white font-semibold hover:underline">865 51 66 59</a></div>
+          <div>✉️ Correo eventos: <a href="mailto:info@cafebardin.com" class="text-white font-semibold hover:underline">info@cafebardin.com</a></div>
+        </div>
+        <a href="mailto:info@cafebardin.com?subject=Consulta%20Evento%20o%20Sal%C3%B3n%20Privado%20-%20Caf%C3%A9%20Bard%C3%ADn"
+          class="inline-block w-full text-center bg-[#8C3B2B] hover:bg-[#702D20] text-white text-xs font-semibold tracking-[0.2em] uppercase px-6 py-3.5 rounded-sm transition">
+          Solicitar información para eventos
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 03 / VISÍTANOS + FOOTER OSCURO EDITORIAL (ESTILO INTI)                -->
+  <!-- ===================================================================== -->
+  <footer id="visitanos" class="relative bg-[#151311] text-white overflow-hidden">
+    <!-- Imagen sutil de fondo en la parte superior del cierre -->
+    <div class="relative py-20 sm:py-28 border-b border-white/15">
+      <img src="fachada-bardin.jpg" alt="Fachada Café Bardín C/ San Fernando 46 Alicante"
+        onerror="this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80';"
+        class="absolute inset-0 w-full h-full object-cover opacity-25" />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#151311] via-[#151311]/85 to-[#151311]/70"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
+        <div class="max-w-xl space-y-4">
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#C69C6D] block">
+            03 / Visítanos
+          </span>
+          <h2 class="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-normal leading-tight">
+            Siempre hay sitio en <em class="italic text-[#E5D3B3]">Café Bardín.</em>
+          </h2>
+          <p class="text-sm text-stone-300 font-light leading-relaxed">
+            Ven a vernos al centro de Alicante para empezar el día con un café orgánico, disfrutar de un brunch sin prisas o brindar al caer la tarde.
+          </p>
+        </div>
+
+        <!-- 3 Columnas de información (Ubicación, Teléfono, Horario) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4 border-t border-white/15 text-xs sm:text-sm">
+          <div class="space-y-2">
+            <span class="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#C69C6D] block">Encuéntranos</span>
+            <p class="text-stone-200 leading-relaxed">
+              C/ San Fernando, 46<br />
+              03001 Alicante, España
+            </p>
+            <a href="https://maps.google.com/?q=Calle+San+Fernando+46+03001+Alicante" target="_blank" rel="noopener noreferrer"
+              class="inline-block text-xs text-[#E5D3B3] underline underline-offset-4 hover:text-white pt-1">
+              Abrir en Google Maps →
+            </a>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#C69C6D] block">Llámanos</span>
+            <p class="text-stone-200 leading-relaxed">
+              <a href="tel:+34865516659" class="text-base font-medium hover:text-[#E5D3B3]">865 51 66 59</a><br />
+              Reservas de mesa, menú del día y eventos
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#C69C6D] block">Contacto Directo</span>
+            <p class="text-stone-200 leading-relaxed">
+              <a href="mailto:info@cafebardin.com" class="hover:text-[#E5D3B3]">info@cafebardin.com</a><br />
+              Desayunos · Brunch · Comidas · Copas
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <a href="tel:+34865516659"
+            class="inline-block bg-[#8C3B2B] hover:bg-[#702D20] text-white text-xs font-semibold tracking-[0.2em] uppercase px-7 py-4 rounded-sm transition">
+            Llamar para reservar
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie inferior -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-stone-400">
+      <div class="space-y-1">
+        <span class="font-editorial text-xl tracking-[0.2em] uppercase text-white block">CAFÉ BARDÍN</span>
+        <span>Hecho con cariño en Alicante · C/ San Fernando, 46</span>
+      </div>
+
+      <div class="flex flex-wrap gap-6 uppercase tracking-[0.18em] text-[11px]">
+        <a href="#historia" class="hover:text-white transition">Historia</a>
+        <a href="#carta" class="hover:text-white transition">Carta</a>
+        <a href="#menu-dia" class="hover:text-white transition">Menú &amp; Eventos</a>
+        <a href="tel:+34865516659" class="hover:text-white transition">865 51 66 59</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DATOS COMPLETOS DE LA CARTA REAL DE CAFÉ BARDÍN & LÓGICA INTERACTIVA   -->
+  <!-- ===================================================================== -->
+  <script>
+    const MENU_CATEGORIES = [
+      'Destacados',
+      'Café & Matcha',
+      'Tostadas & Bagels',
+      'Huevos & Brunch',
+      'Sandwich & Bocadillos',
+      'Ensaladas & Yogures',
+      'Bakery & Dulces',
+      'Zumos & Smoothies',
+      'Cócteles & Copas'
+    ];
+
+    const MENU_ITEMS = [
+      // DESTACADOS (Selección estrella con fotos editoriales)
+      {
+        id: 'dest-brunch-1',
+        name: 'Brunch N° 1',
+        category: 'Destacados',
+        price: '19,00 €',
+        tag: 'Favorito de la casa',
+        description: 'Zumo de naranja recién exprimido, café o té, croissant recién hecho, yogur del día y plato principal a elegir (Huevos Bardín, Tostada Mediterránea o Budapest).',
+        image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'dest-tostada-bardin',
+        name: 'Tostada Bardín',
+        category: 'Destacados',
+        price: '9,00 €',
+        tag: 'Especialidad',
+        description: 'Pan artesanal con burrata cremosa, jamón york, rúcula fresca, tomate, aguacate y aceite de albahaca.',
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'dest-benedictinos',
+        name: 'Huevos Benedictinos',
+        category: 'Destacados',
+        price: '9,00 €',
+        tag: 'Clásico Brunch',
+        description: 'Huevos escalfados al punto con bacon crujiente, aguacate laminado y nuestra salsa holandesa casera.',
+        image: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'dest-pistacho-latte',
+        name: 'Pistacho Latte & Matcha Frío',
+        category: 'Destacados',
+        price: '5,30 €',
+        tag: 'Café Orgánico',
+        description: 'Espresso orgánico de especialidad con crema artesanal de pistacho y leche vaporizada (también disponible Iced Matcha Latte de fresa o coco).',
+        image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'dest-shakshuka',
+        name: 'Shakshuka',
+        category: 'Destacados',
+        price: '11,90 €',
+        tag: 'Para compartir',
+        description: 'Huevos escalfados suavemente en sartén sobre salsa rica y especiada de tomate y pimientos asados.',
+        image: 'https://images.unsplash.com/photo-1590412227229-91459551288e?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        id: 'dest-espresso-martini',
+        name: 'Espresso Martini Clásico / Avellana',
+        category: 'Destacados',
+        price: '7,00 €',
+        tag: 'Cóctel de Autor',
+        description: 'Nuestro café orgánico recién extraído agitado en frío con vodka premium y licor de café (elige versión Clásica, Avellana, Chocolate o Baileys).',
+        image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80'
+      },
+
+      // CAFÉ & MATCHA
+      { id: 'caf-1', name: 'Espresso / Cortado', category: 'Café & Matcha', price: '1,80 €', description: 'Café 100% orgánico de tueste natural.' },
+      { id: 'caf-2', name: 'Doble Espresso', category: 'Café & Matcha', price: '2,30 €', description: 'Doble carga aromática de nuestro café orgánico.' },
+      { id: 'caf-3', name: 'Americano', category: 'Café & Matcha', price: '2,00 €', description: 'Espresso largo equilibrado y limpio.' },
+      { id: 'caf-4', name: 'Café con Leche', category: 'Café & Matcha', price: '2,20 €', description: 'Con leche fresca o bebida vegetal.' },
+      { id: 'caf-5', name: 'Café Bombón', category: 'Café & Matcha', price: '2,60 €', description: 'Espresso orgánico sobre leche condensada.' },
+      { id: 'caf-6', name: 'Capuchino / Flat White / Latte', category: 'Café & Matcha', price: '3,00 €', description: 'Textura sedosa de leche cremada sobre espresso.' },
+      { id: 'caf-7', name: 'Moca / Ice Latte', category: 'Café & Matcha', price: '3,50 €', description: 'Con cacao puro o servido frío con hielo.' },
+      { id: 'caf-8', name: 'Ice Spanish Latte', category: 'Café & Matcha', price: '4,00 €', description: 'Café frío cremoso con toque dulce.' },
+      { id: 'caf-9', name: 'Ice Tonic Espresso / V60 / Cold Brew', category: 'Café & Matcha', price: '4,50 €', description: 'Métodos de filtrado artesanal y café frío refrescante.' },
+      { id: 'caf-10', name: 'Pistacho Latte', category: 'Café & Matcha', price: '5,30 €', description: 'Especialidad de la casa con crema pura de pistacho.' },
+      { id: 'caf-11', name: 'Chemex (para compartir)', category: 'Café & Matcha', price: '6,00 €', description: 'Extracción limpia y floral servida en jarra Chemex.' },
+      { id: 'caf-12', name: 'Matcha Latte / Frío', category: 'Café & Matcha', price: '4,00 € / 4,30 €', description: 'Té verde matcha ceremonial batido con leche.' },
+      { id: 'caf-13', name: 'Matcha Latte de Coco / Frambuesa / Vainilla', category: 'Café & Matcha', price: '4,50 €', description: 'Caliente o frío con sabores naturales.' },
+      { id: 'caf-14', name: 'Matcha con Agua de Coco / con Naranja', category: 'Café & Matcha', price: '5,50 €', description: 'Combinación fría revitalizante.' },
+      { id: 'caf-15', name: 'Chai Latte / Golden Chai / Hojicha Latte', category: 'Café & Matcha', price: '4,00 € / 4,50 €', description: 'Infusiones especiadas con leche cremada (Golden Milk 5,50 €).' },
+      { id: 'caf-16', name: 'Tés e Infusiones (Chai, English Breakfast, Flor del Desierto, Rooibos)', category: 'Café & Matcha', price: '3,00 €', description: 'Selección de tés en hoja y rooibos con caramelo belga.' },
+
+      // TOSTADAS & BAGELS
+      { id: 'tos-1', name: 'Tostada Madrid', category: 'Tostadas & Bagels', price: '9,00 €', description: '2 huevos a la plancha, aguacate, tomate triturado, brotes tiernos y semillas.' },
+      { id: 'tos-2', name: 'Tostada Mallorca', category: 'Tostadas & Bagels', price: '8,00 €', description: 'Pan rústico con sobrasada artesana y queso Mahón.' },
+      { id: 'tos-3', name: 'Tostada Navarra', category: 'Tostadas & Bagels', price: '8,50 €', description: 'Huevos rotos, setas gula y aceite de oliva virgen extra.' },
+      { id: 'tos-4', name: 'Tostada Bardín', category: 'Tostadas & Bagels', price: '9,00 €', description: 'Burrata, jamón york, rúcula, tomate, aguacate y aceite de albahaca.' },
+      { id: 'tos-5', name: 'Tostada Mediterránea', category: 'Tostadas & Bagels', price: '9,00 €', description: 'Jamón serrano, queso manchego, aguacate y tomate triturado.' },
+      { id: 'tos-6', name: 'Tostada Francia', category: 'Tostadas & Bagels', price: '9,00 €', description: 'Tortilla francesa con queso gratinado, tomate y crema de trufa.' },
+      { id: 'tos-7', name: 'Tostada Budapest', category: 'Tostadas & Bagels', price: '8,50 €', description: 'Higos, mermelada de arándanos, semillas y queso crema.' },
+      { id: 'tos-8', name: 'Tostada Noruega', category: 'Tostadas & Bagels', price: '9,50 €', description: 'Salmón, huevo duro, guacamole, tomate, brotes tiernos y crujiente de salmón.' },
+      { id: 'bag-1', name: 'Bagel Salmón', category: 'Tostadas & Bagels', price: '8,50 €', description: 'Salmón ahumado, queso crema, tomate y aguacate.' },
+      { id: 'bag-2', name: 'Bagel Jamón', category: 'Tostadas & Bagels', price: '6,50 €', description: 'Jamón serrano, guacamole y tomate.' },
+      { id: 'bag-3', name: 'Bagel Bacon', category: 'Tostadas & Bagels', price: '6,50 €', description: 'Bacon crujiente, huevo a la plancha y queso cheddar.' },
+
+      // HUEVOS & BRUNCH
+      { id: 'bru-1', name: 'Brunch N° 1', category: 'Huevos & Brunch', price: '19,00 €', tag: 'Completo', description: 'Zumo de naranja + Café/Té + Croissant recién hecho + Yogur del día + A elegir: Huevos Bardín, Tostada Mediterránea o Tostada Budapest.' },
+      { id: 'bru-2', name: 'Brunch N° 2', category: 'Huevos & Brunch', price: '19,00 €', tag: 'Completo', description: 'Zumo según variedades + Café a escoger + Pieza dulce + A elegir: Bagel Bacon o Tostada Madrid.' },
+      { id: 'bru-3', name: 'Brunch N° 3 (Para 2 personas)', category: 'Huevos & Brunch', price: '34,00 €', tag: 'Para compartir', description: '2 zumos de naranja + 2 cafés/tés + 2 yogures del día + Surtido de mini bollería + Variedad de panes + Huevos a la sartén con salmón ahumado, jamón serrano, manchego, aguacate y tomate rallado.' },
+      { id: 'hue-1', name: 'Huevos Bardín', category: 'Huevos & Brunch', price: '8,00 €', description: 'Huevos revueltos con bacon, champiñones de temporada y lascas de parmesano.' },
+      { id: 'hue-2', name: 'Huevos Chorizo', category: 'Huevos & Brunch', price: '7,50 €', description: 'Huevos revueltos con chorizo y tomate cherry.' },
+      { id: 'hue-3', name: 'Huevos Jamón y Trufa', category: 'Huevos & Brunch', price: '8,00 €', description: 'Huevos revueltos con jamón serrano, espinacas, queso crema y aceite de trufa.' },
+      { id: 'hue-4', name: 'Huevos Benedictinos', category: 'Huevos & Brunch', price: '9,00 €', description: 'Huevos escalfados con bacon, aguacate y salsa holandesa.' },
+      { id: 'hue-5', name: 'Burgos Eggs', category: 'Huevos & Brunch', price: '9,00 €', description: 'Huevos rotos con morcilla de Burgos.' },
+      { id: 'hue-6', name: 'Shakshuka', category: 'Huevos & Brunch', price: '11,90 €', description: 'Huevos escalfados suavemente en salsa de tomate y pimiento especiada.' },
+
+      // SANDWICH & BOCADILLOS
+      { id: 'san-1', name: 'Sandwich Katz', category: 'Sandwich & Bocadillos', price: '9,50 €', description: 'Pan scrocchiarella, pastrami, pepinillo, queso fundido con salsa de miel y mostaza.' },
+      { id: 'san-2', name: 'Sandwich Aragonés', category: 'Sandwich & Bocadillos', price: '9,00 €', description: 'Pan rústico, pato desmigado, parmesano, rúcula, vinagre balsámico con miel y mostaza.' },
+      { id: 'san-3', name: 'Sandwich Toscana', category: 'Sandwich & Bocadillos', price: '9,00 €', description: 'Pan scrocchiarella, jamón york, burrata, rúcula, tomate y pesto casero.' },
+      { id: 'san-4', name: 'Sandwich Leonesa', category: 'Sandwich & Bocadillos', price: '8,00 €', description: 'Pan scrocchiarella, tomate, chorizo de León, ricotta y lascas de parmesano.' },
+      { id: 'san-5', name: 'Sandwich México', category: 'Sandwich & Bocadillos', price: '8,50 €', description: 'Queso picante, jalapeño, bacon, acompañado de patatas fritas picantes.' },
+      { id: 'boc-1', name: 'Bocadillo Sevilla', category: 'Sandwich & Bocadillos', price: '8,00 €', description: 'Tortilla de patatas, lechuga, mayonesa y tomate.' },
+      { id: 'boc-2', name: 'Bocadillo Castellana', category: 'Sandwich & Bocadillos', price: '8,00 €', description: 'Jamón serrano, tomate, lechuga y queso manchego.' },
+      { id: 'boc-3', name: 'Bocadillo Nórdico', category: 'Sandwich & Bocadillos', price: '9,00 €', description: 'Salmón ahumado, huevo cocido, aguacate y queso crema.' },
+      { id: 'boc-4', name: 'Bocadillo Leonés', category: 'Sandwich & Bocadillos', price: '9,00 €', description: 'Rúcula, tomate, pepinillos y embutido a elegir (chorizo, caña de lomo, salchichón o jamón).' },
+
+      // ENSALADAS & YOGURES
+      { id: 'ens-1', name: 'Ensalada de Burrata', category: 'Ensaladas & Yogures', price: '10,90 €', description: 'Mezcla de lechugas, salmón ahumado, burrata, tomates, frutos secos, fruta fresca del día y pesto casero.' },
+      { id: 'ens-2', name: 'Ensalada de Atún', category: 'Ensaladas & Yogures', price: '9,50 €', description: 'Mezcla de lechugas, atún, huevo duro, tomate, queso feta, alcaparras, frutos secos, aguacate, albahaca y vinagre balsámico.' },
+      { id: 'ens-3', name: 'Ensalada Mediterránea', category: 'Ensaladas & Yogures', price: '9,00 €', description: 'Mezcla de lechugas, huevo duro, anchoas, tomate cherry, aceitunas, cebolla morada, alcaparras, picatostes y vinagreta de la casa.' },
+      { id: 'ens-4', name: 'Carpaccio de Remolacha', category: 'Ensaladas & Yogures', price: '12,00 €', description: 'Con tomate, pera, stracciatella de burrata y nueces.' },
+      { id: 'ens-5', name: 'Ensalada Bardín del Día (Hazlo Menú por 12 €)', category: 'Ensaladas & Yogures', price: '8,50 €', description: 'Pregunta por nuestra ensalada del día. Opción Menú (Ensalada + Bebida + Café o Postre) por 12 €.' },
+      { id: 'yog-1', name: 'Yogur Frutas / Plátano y Cacahuete', category: 'Ensaladas & Yogures', price: '7,50 €', description: 'Yogur natural con granola, fruta de temporada y chía o plátano y crema de cacahuete.' },
+      { id: 'yog-2', name: 'Yogur Coco y Miel', category: 'Ensaladas & Yogures', price: '7,00 €', description: 'Yogur natural con coco deshidratado, miel y almendra.' },
+
+      // BAKERY & DULCES
+      { id: 'bak-1', name: 'Panqueques Dulces', category: 'Bakery & Dulces', price: '8,50 €', description: 'Esponjosos panqueques con Nutella y fruta de temporada.' },
+      { id: 'bak-2', name: 'Panqueques Salados', category: 'Bakery & Dulces', price: '9,50 €', description: 'Con bacon crujiente y huevo roto.' },
+      { id: 'bak-3', name: 'Croissant Simple / Mantequilla y Mermelada', category: 'Bakery & Dulces', price: '2,25 € / 2,80 €', description: 'Horneado cada mañana en nuestro obrador.' },
+      { id: 'bak-4', name: 'Croissant Almendras / Jamón York y Queso', category: 'Bakery & Dulces', price: '4,00 €', description: 'Crujiente por fuera y tierno por dentro.' },
+      { id: 'bak-5', name: 'Croissant Relleno (Pistacho, Nutella, Raffaello o Dulce de Leche)', category: 'Bakery & Dulces', price: '5,00 €', description: 'Generosamente relleno al momento.' },
+      { id: 'bak-6', name: 'Croissant Salmón, Aguacate y Ricotta', category: 'Bakery & Dulces', price: '6,00 €', description: 'Versión gourmet salada.' },
+      { id: 'bak-7', name: 'Tartas de la Casa / Banana Bread / Brownie', category: 'Bakery & Dulces', price: '3,50 € – 5,50 €', description: 'Repostería artesanal casera (Brownie con helado 5,50 €).' },
+
+      // ZUMOS & SMOOTHIES
+      { id: 'zum-1', name: 'Zumo de Naranja Recién Exprimido', category: 'Zumos & Smoothies', price: '4,80 €', description: 'Naranjas valencianas exprimidas al momento.' },
+      { id: 'zum-2', name: 'Zumos Naturales (Valencia, Shanghái, Sonora)', category: 'Zumos & Smoothies', price: '6,00 €', description: 'Naranja y jengibre, o pepino, hierbabuena, jengibre y limón.' },
+      { id: 'zum-3', name: 'Limonadas Artesanales (Hierbabuena, Frutos Rojos, Maracuyá)', category: 'Zumos & Smoothies', price: '5,00 € / 6,50 €', description: 'Preparadas al momento con fruta natural.' },
+      { id: 'zum-4', name: 'Smoothies de Fruta (Oslo, Bilbao, Copenhague, Toronto, Estocolmo, Puerto Rico)', category: 'Zumos & Smoothies', price: '7,50 €', description: 'Batidos cremosos de fruta natural (Sunset Power con proteína 8,50 €).' },
+      { id: 'zum-5', name: 'Batidos Helados (Nutella o Pistacho)', category: 'Zumos & Smoothies', price: '6,00 €', description: 'Con helado de caramelo salado o helado de turrón.' },
+
+      // CÓCTELES & COPAS
+      { id: 'coc-1', name: 'Aperitivos (Mimosa, Agua de Valencia, Aperol Spritz, Vermut)', category: 'Cócteles & Copas', price: '4,50 € – 5,50 €', description: 'Perfectos para el aperitivo en el centro de Alicante.' },
+      { id: 'coc-2', name: 'Cócteles con Café (Espresso Martini, Café Negroni, Carajillo Fusion 43, Rum & Roast)', category: 'Cócteles & Copas', price: '7,00 €', description: 'Coctelería de especialidad elaborada con nuestro café orgánico.' },
+      { id: 'coc-3', name: 'Cócteles Clásicos & Tropicales (Mojito, Piña Colada, Margarita, Paloma, Oasis Bardín)', category: 'Cócteles & Copas', price: '8,00 €', description: 'También disponibles Mocktails sin alcohol por 7,00 €.' },
+      { id: 'coc-4', name: 'Ginebras, Whiskies, Rones & Destilados Premium', category: 'Cócteles & Copas', price: '6,00 € – 25,50 €', description: 'Hendricks, Gin Alkkemist, Etsu Yuzu, Whisky japonés Hatozaki, Bourbon Blantons, Ron Doorlys XO y más.' }
+    ];
+
+    let activeCategory = 'Destacados';
+    let searchQuery = '';
+
+    // Efecto de barra superior transparente que cambia a crema/blanca al hacer scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('main-navbar');
+      const logoBadge = document.getElementById('nav-logo-badge');
+      if (!nav) return;
+      if (window.scrollY > 60) {
+        nav.classList.remove('border-white/15', 'bg-gradient-to-b', 'from-black/65', 'via-black/30', 'to-transparent', 'text-white');
+        nav.classList.add('bg-[#FBF8F3]/95', 'backdrop-blur-md', 'border-stone-200', 'text-[#1C1917]', 'shadow-xs');
+        if (logoBadge) {
+          logoBadge.classList.remove('border-white/60');
+          logoBadge.classList.add('border-[#1C1917]/40');
+        }
+      } else {
+        nav.classList.add('border-white/15', 'bg-gradient-to-b', 'from-black/65', 'via-black/30', 'to-transparent', 'text-white');
+        nav.classList.remove('bg-[#FBF8F3]/95', 'backdrop-blur-md', 'border-stone-200', 'text-[#1C1917]', 'shadow-xs');
+        if (logoBadge) {
+          logoBadge.classList.add('border-white/60');
+          logoBadge.classList.remove('border-[#1C1917]/40');
+        }
+      }
+    });
+
+    function selectMenuCategory(category) {
+      activeCategory = category;
+      renderMenuTabs();
+      renderMenuItems();
+    }
+
+    function handleMenuSearch(val) {
+      searchQuery = val || '';
+      const clearBtn = document.getElementById('clear-menu-search');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+      }
+      renderMenuItems();
+    }
+
+    function clearMenuSearch() {
+      searchQuery = '';
+      const input = document.getElementById('menu-search');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('clear-menu-search');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderMenuItems();
+    }
+
+    function renderMenuTabs() {
+      const container = document.getElementById('menu-category-tabs');
+      if (!container) return;
+      container.innerHTML = MENU_CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button type="button" onclick="selectMenuCategory('${cat}')"
+            class="pb-2.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase whitespace-nowrap transition cursor-pointer border-b-2 ${
+              isActive
+                ? 'border-[#8C3B2B] text-[#1C1917] font-semibold'
+                : 'border-transparent text-[#78716C] hover:text-[#1C1917] font-medium'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMenuItems() {
+      const grid = document.getElementById('menu-items-grid');
+      const emptyState = document.getElementById('menu-empty-state');
+      if (!grid) return;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = q.length > 0 ? true : item.category === activeCategory;
+        const matchesQuery = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+      }
+      if (emptyState) emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        if (item.image) {
+          return `
+            <article class="group bg-white border border-stone-200/80 rounded-sm overflow-hidden flex flex-col justify-between transition hover:shadow-md">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-[#EAE3D5]">
+                <img src="${item.image}" alt="${item.name}" loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="flex items-baseline justify-between gap-4">
+                    <h3 class="font-editorial text-2xl text-[#1C1917] font-medium">${item.name}</h3>
+                    <span class="text-sm font-semibold text-[#1C1917] shrink-0">${item.price}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-[#57534E] mt-2 leading-relaxed font-light">${item.description}</p>
+                </div>
+                ${item.tag ? `
+                  <div>
+                    <span class="inline-block text-[10px] font-semibold tracking-[0.2em] uppercase px-2.5 py-1 bg-[#F4EFE6] text-[#8C3B2B] border border-stone-200 rounded-sm">
+                      ${item.tag}
+                    </span>
+                  </div>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="bg-white/80 hover:bg-white border border-stone-200/80 rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-3 transition">
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="font-editorial text-xl sm:text-2xl text-[#1C1917] font-medium">${item.name}</h3>
+                <span class="text-xs sm:text-sm font-semibold text-[#8C3B2B] shrink-0">${item.price}</span>
+              </div>
+              <p class="text-xs text-[#57534E] mt-1.5 leading-relaxed font-light">${item.description}</p>
+            </div>
+            ${item.tag ? `
+              <div>
+                <span class="inline-block text-[10px] font-semibold tracking-[0.18em] uppercase px-2 py-0.5 bg-[#F4EFE6] text-[#8C3B2B] rounded-sm">
+                  ${item.tag}
+                </span>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenuTabs();
+      renderMenuItems();
+    });
+  </script>
+</body>
+</html>

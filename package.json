@@ -1,0 +1,12 @@
+{
+  "name": "cafe-bardin-alicante",
+  "version": "1.0.0",
+  "description": "Sitio web oficial de Café Bardín - C/ San Fernando 46, Alicante",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
