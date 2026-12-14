@@ -98,10 +98,10 @@
   <!-- ===================================================================== -->
   <section id="inicio" class="relative w-full h-[94vh] min-h-[600px] max-h-[960px] flex items-end overflow-hidden bg-[#181512]">
     <!-- Vídeo de fondo en bucle (sube tu vídeo como hero.mp4 junto al index.html) -->
-    <video id="hero-video" autoplay muted loop playsinline poster="salon-hero.jpg"
+    <video id="hero-video" autoplay muted loop playsinline preload="auto"
       class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]">
       <source src="hero.mp4" type="video/mp4" />
-      <source src="hero.mov" type="video/quicktime" />
+      <source src="hero.mov" />
     </video>
 
     <!-- Capa de degradado editorial para legibilidad impecable -->
@@ -734,6 +734,11 @@
     document.addEventListener('DOMContentLoaded', () => {
       renderMenuTabs();
       renderMenuItems();
+      const heroVid = document.getElementById('hero-video');
+      if (heroVid) {
+        heroVid.muted = true;
+        heroVid.play().catch(() => {});
+      }
     });
   </script>
 </body>
